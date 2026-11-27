@@ -48,8 +48,14 @@ export function pageEvidence(html:string,base:string){
  };walk(root);
  return {title,description,links,snippets:snippets.join('\n\n').slice(0,14000),text:content(root).replace(/\s+/g,' ').slice(0,12000)};
 }
-export type Candidate={name:string;url:string;registry?:boolean;description?:string};
+export type Candidate={name:string;url:string;registry?:boolean;rawSource?:boolean;description?:string};
 export async function discover(source:string):Promise<Candidate[]> {
+ // This library publishes self-contained examples, while its website links use query parameters.
+ if(new URL(source).hostname==='transitions.dev'){
+  const listing=JSON.parse((await publicPage('https://api.github.com/repos/Jakubantalik/transitions.dev/contents/transitions?ref=main')).text);
+  if(!Array.isArray(listing))throw new Error('Public transition index unavailable');
+  return listing.filter(row=>row.type==='dir'&&/^[a-z0-9-]+$/.test(row.name)).map(row=>({name:row.name,url:`https://raw.githubusercontent.com/Jakubantalik/transitions.dev/main/transitions/${row.name}/index.html`,rawSource:true}));
+ }
  const home=await publicPage(source);const evidence=pageEvidence(home.text,home.url);const origin=new URL(home.url).origin;
  for(const path of ['/r/registry.json','/registry.json','/api/registry/registry.json','/r/index.json']){
   try{

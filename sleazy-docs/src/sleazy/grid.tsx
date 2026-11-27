@@ -1,4 +1,5 @@
 "use client";
+import {HoverDetail} from "./hover-detail";
 import {ModifierKey} from "./keyboard";
 import { useCountArrival } from "./count-arrival";
 import {arrange} from "./ranking";
@@ -207,11 +208,16 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
   const items = useMemo(() => supplied.map(item => ({...item,id:item.id || `${libraryId}/${item.name}`})), [supplied,libraryId]);
   const [breakdown,setBreakdown]=useState<Record<string,{visitor:number;agent:number}>>({});
   const [counts,setCounts] = useState<Record<string,number>|null>(null);
+  const [rankingCounts,setRankingCounts]=useState<Record<string,number>|null>(null);
+  const countRevision = useRef(0);
   const gridRef = useRef<HTMLElement>(null);
   useCountArrival(gridRef, counts !== null);
   useEffect(()=>{
     let active=true;
+    let ranked=false;
+    setRankingCounts(null);
     const load=async()=>{
+      const revision=countRevision.current;
       try {
         const combined:Record<string,number>={};const parts:Record<string,{visitor:number;agent:number}>={};
         for(let start=0;start<items.length;start+=100) {
@@ -220,11 +226,14 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
           if(!response.ok)return;
           const result=await response.json();Object.assign(combined,result.counts);Object.assign(parts,result.breakdown||{});
         }
-        if(active){setCounts(combined);setBreakdown(parts);}
+        if(active && revision===countRevision.current){setCounts(combined);setBreakdown(parts);if(!ranked){ranked=true;setRankingCounts(combined);}}
       } catch {}
     };
+    const queued=(event:Event)=>{const {componentId}=(event as CustomEvent).detail;countRevision.current++;setCounts(previous=>previous?{...previous,[componentId]:(previous[componentId]??0)+1}:previous);};
+    const confirmed=(event:Event)=>{const {componentId,copies,pending}=(event as CustomEvent).detail;countRevision.current++;setCounts(previous=>previous?{...previous,[componentId]:copies+pending}:previous);};
     void load();window.addEventListener("sleazy-counts-updated",load);
-    return()=>{active=false;window.removeEventListener("sleazy-counts-updated",load);};
+    window.addEventListener("sleazy-copy-queued",queued);window.addEventListener("sleazy-copy-confirmed",confirmed);
+    return()=>{active=false;window.removeEventListener("sleazy-counts-updated",load);window.removeEventListener("sleazy-copy-queued",queued);window.removeEventListener("sleazy-copy-confirmed",confirmed);};
   },[items]);
   const [copied, setCopied] = useState<string | null>(null);
   const [copyLabel, setCopyLabel] = useState("");
@@ -295,7 +304,7 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
     };
   }, [mode, history, items]);
 
-  const shown = q ? searchItems(items, q) : arrange(items, mode, history, ai, counts);
+  const shown = q ? searchItems(items, q) : arrange(items, mode, history, ai, rankingCounts);
   // Category order draws a simple labeled separator where each group starts.
   const grouped = !q && mode === "category";
 
@@ -366,11 +375,11 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
           </div>
           <div className="sleazy-meta">
             <span>{item.name}{libraryId === "all" ? <small className="sleazy-item-library">{searchLibraries[item.id!.split("/")[0]]?.name}</small> : null}</span>
-            <span className="sleazy-icons" title={counts ? `Total copy activity: ${breakdown[item.id!]?.visitor??0} visitor copies · ${breakdown[item.id!]?.agent??0} AI-test copies. Visitor traffic is unmarked, not verified human.` : "Copy count unavailable"}>
-              {counts ? <small className="sleazy-activity-label">Activity</small> : null}
-              <span className="sleazy-count-value" style={{display:"inline-block",fontVariantNumeric:"tabular-nums"}}>{counts ? new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1}).format(counts[item.id!]??0) : "—"}</span>
+            <HoverDetail detail={counts ? `Total copies: ${counts[item.id!]??0} · Your copies: ${personalHistory()[item.id!]??0}` : "Copy count unavailable"}><span className="sleazy-icons" tabIndex={0}>
+              {counts ? <small className="sleazy-activity-label">Copies</small> : null}
+              <CopyCount value={counts ? counts[item.id!]??0 : null}/>
               <HugeiconsIcon icon={CursorMagicSelection03Icon} size={13} strokeWidth={2} aria-hidden="true" />
-            </span>
+            </span></HoverDetail>
           </div>
         </div>
         </Fragment>
@@ -381,9 +390,22 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
           <span>{item.name}</span><span className="sleazy-search-result-action">Open component ↗</span>
         </Link>)}
       </Fragment>)}
-      {q ? <p className="sleazy-search-status" role="status">{expandedQuery !== q ? "Searching other libraries…" : otherGroups.length ? `${otherGroups.reduce((total, [, matches]) => total + matches.length, 0)} matches in other libraries` : "No matches in other libraries."}</p> : null}
+      {q ? <p className="sleazy-search-status" data-empty={expandedQuery === q && !otherGroups.length || undefined} role="status">{expandedQuery !== q ? "Searching other libraries…" : otherGroups.length ? `${otherGroups.reduce((total, [, matches]) => total + matches.length, 0)} matches in other libraries` : "No matches in other libraries."}</p> : null}
     </main>
   );
+}
+
+function CopyCount({value}:{value:number|null}) {
+  const element=useRef<HTMLSpanElement>(null);
+  const previous=useRef(value);
+  useEffect(()=>{
+    const changed=previous.current!==null && value!==null && value!==previous.current;
+    previous.current=value;
+    if(!changed || !element.current || matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const animation=element.current.animate([{opacity:0,transform:"translateY(35%)"},{opacity:1,transform:"translateY(0)"}],{duration:180,easing:"cubic-bezier(0.23, 1, 0.32, 1)"});
+    return()=>animation.cancel();
+  },[value]);
+  return <span style={{display:"inline-block",overflow:"hidden",verticalAlign:"bottom"}}><span ref={element} className="sleazy-count-value" style={{display:"inline-block",fontVariantNumeric:"tabular-nums"}}>{value===null?"—":new Intl.NumberFormat(undefined,{notation:"compact",maximumFractionDigits:1}).format(value)}</span></span>;
 }
 
 // Arrow keys move between cards by where they sit on screen, so rows stay rows even with category

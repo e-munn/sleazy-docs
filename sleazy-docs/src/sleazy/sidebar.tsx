@@ -1,4 +1,5 @@
 "use client";
+import {HoverDetail} from "./hover-detail";
 import {ModifierKey,useMacKeyboard} from "./keyboard";
 import { findKnownLibrary, libraryForLink, libraryLabel, libraryDirectory, type KnownLibrary } from "./library-directory";
 import { DEFAULT_LIBRARY_IDS, parseCuratedKit, curatedKitTarget } from "./curated-kit";
@@ -65,7 +66,7 @@ const STACKS: Record<string, { label: string; libraries: Library[] }> = {
 const DEFAULTS = DEFAULT_LIBRARY_IDS.map(id=>({name:searchLibraries[id].name,href:searchLibraries[id].url}));
 const LOCAL_HOSTS=new Set(["www.aisdkagents.com","aisdkagents.com","circleloaders.dominikakissi.com","base-ui.com","sonner.emilkowal.ski","vaul.emilkowal.ski","cmdk.paco.me","motion.dev","www.kibo-ui.com","kibo-ui.com","magicui.design","ui.aceternity.com","reactbits.dev"]);
 function localLibraries(libraries:Library[]):Library[] {
- return libraries.map(lib=>{try{const url=new URL(lib.href);if(url.origin===HATCH)return {...lib,href:SLEAZY+"/hatch"};if(url.origin===INKLING)return {...lib,href:SLEAZY+"/inkling"};if(url.origin===SLEAZY&&url.pathname==="/")return {...lib,href:SLEAZY+"/ai"};const host=url.hostname;return LOCAL_HOSTS.has(host)?{...lib,href:gallery(host==="kibo-ui.com"?"www.kibo-ui.com":host==="aisdkagents.com"?"www.aisdkagents.com":host)}:lib;}catch{return lib;}});
+ return libraries.map(lib=>{try{const url=new URL(lib.href);const known=findKnownLibrary(lib.href);if(known?.galleryPath)return {...lib,href:SLEAZY+known.galleryPath};if(url.origin===SLEAZY&&url.pathname==="/lib/transitions.dev")return {...lib,href:SLEAZY+"/imports/transitions"};if(url.origin===HATCH)return {...lib,href:SLEAZY+"/hatch"};if(url.origin===INKLING)return {...lib,href:SLEAZY+"/inkling"};if(url.origin===SLEAZY&&url.pathname==="/")return {...lib,href:SLEAZY+"/ai"};const host=url.hostname;return LOCAL_HOSTS.has(host)?{...lib,href:gallery(host==="kibo-ui.com"?"www.kibo-ui.com":host==="aisdkagents.com"?"www.aisdkagents.com":host)}:lib;}catch{return lib;}});
 }
 
 // Tastes: named sets of libraries that share a style, one per role (a base kit, an AI kit, blocks,
@@ -498,11 +499,13 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted]);
 
-  // ⌘0 opens the whole group; ⌘1–9 open individual libraries.
+  // Number keys open the group or a library, except inside editable controls.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (document.querySelector(".sleazy-about")) return;
-      if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey || !/^[0-9]$/.test(event.key)) return;
+      if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey || !/^[0-9]$/.test(event.key)) return;
+      const element=event.target instanceof Element?event.target:null;
+      if(element?.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="combobox"],[role="slider"],[role="spinbutton"],[role="dialog"],[role="menu"]'))return;
       const lib = event.key === "0" ? {href:allHref(tastes[current])} : libs[Number(event.key) - 1];
       if (!lib) return;
       event.preventDefault();
@@ -655,13 +658,13 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
         </span>
       </button>
       <div className="sleazy-taste-nav sleazy-group-parent" data-selected={allSelected || undefined}>
-        <kbd className="sleazy-key" aria-label={`${isMac ? "Command" : "Control"} 0`}>0</kbd>
+        <kbd className="sleazy-key" aria-label="Shortcut 0">0</kbd>
         <div className="sleazy-group-info-anchor" onKeyDown={event=>{if(event.key==="Escape"){setKitInfoDismissed(true);event.stopPropagation();}}}>
           <Link className="sleazy-group-badge" prefetch={true} aria-current={allSelected ? "page" : undefined} onClick={browse} href={allHref(tastes[current])} aria-label={`All ${tastes[current]?.name} components`}>
           <span className="sleazy-taste-name-window"><span ref={nameTrack} className="sleazy-taste-name-track">{tastes.map((taste, index) => <span key={taste.id} className="sleazy-taste-name" aria-hidden={index !== current}>{index === current && kitCopied ? <Stream key={kitAttempt.current} text="Copied group for AI"/> : index === current && kitCopyError ? <span role="alert">Could not copy. Retry</span> : taste.name}</span>)}</span></span>
           </Link>
-          <button type="button" className="sleazy-group-copy" data-hint="Copy taste kit for AI" aria-label={`Copy ${tastes[current]?.name} taste kit for AI`} onClick={copyKit}><HugeiconsIcon icon={kitCopied?Tick02Icon:Copy01Icon} size={14}/></button>
-          <button type="button" className="sleazy-group-more" data-hint="Group details" aria-label={`Details for ${tastes[current]?.name} taste kit`} aria-expanded={!kitInfoDismissed} aria-controls="sleazy-kit-info" onClick={()=>setKitInfoDismissed(value=>!value)}><HugeiconsIcon icon={MoreHorizontalIcon} size={16}/></button>
+          <HoverDetail detail="Copy taste kit for AI"><button type="button" className="sleazy-group-copy" aria-label={`Copy ${tastes[current]?.name} taste kit for AI`} onClick={copyKit}><HugeiconsIcon icon={kitCopied?Tick02Icon:Copy01Icon} size={14}/></button></HoverDetail>
+          <HoverDetail detail="Group details"><button type="button" className="sleazy-group-more" aria-label={`Details for ${tastes[current]?.name} taste kit`} aria-expanded={!kitInfoDismissed} aria-controls="sleazy-kit-info" onClick={()=>setKitInfoDismissed(value=>!value)}><HugeiconsIcon icon={MoreHorizontalIcon} size={16}/></button></HoverDetail>
           <span id="sleazy-kit-info" role="region" aria-label="Taste kit details" className="sleazy-kit-info" data-dismissed={kitInfoDismissed || undefined}>
             <strong>{tastes[current]?.id === "emilkowalski" ? "Emil Kowalski" : tastes[current]?.name}</strong>
             <span>{tastes[current]?.id === "emilkowalski" ? "A kit inspired by Emil Kowalski’s interface work, including his Sonner and Vaul libraries." : tastes[current]?.id === "architect" ? "Textures, components, and loading details for building a complete interface." : tastes[current]?.id === "vercel" ? "A kit inspired by Vercel’s clean interfaces, with AI components and subtle motion." : "Your handpicked libraries, ready to copy as one taste kit for your agent."}</span>
@@ -669,8 +672,8 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
             <button type="button" className="sleazy-kit-delete" onClick={deleteKit} disabled={tastes.length<2}><HugeiconsIcon icon={Delete02Icon} size={14}/>Delete group</button>
           </span>
         </div>
-        <button type="button" aria-label="Previous taste" data-hint="Previous group" onClick={()=>go(current-1)}><HugeiconsIcon icon={ArrowLeft01Icon} size={14}/></button>
-        <button type="button" aria-label="Next taste" data-hint="Next group" onClick={()=>go(current+1)}><HugeiconsIcon icon={ArrowRight01Icon} size={14}/></button>
+        <HoverDetail detail="Previous group"><button type="button" aria-label="Previous taste" onClick={()=>go(current-1)}><HugeiconsIcon icon={ArrowLeft01Icon} size={14}/></button></HoverDetail>
+        <HoverDetail detail="Next group"><button type="button" aria-label="Next taste" onClick={()=>go(current+1)}><HugeiconsIcon icon={ArrowRight01Icon} size={14}/></button></HoverDetail>
       </div>
       {deletedKit ? <div className="sleazy-kit-undo" role="status">Group removed.<button type="button" onClick={undoDeleteKit}>Undo</button></div> : null}
       {/* Tastes: a carousel of full-width panels, one list each. It snaps when swiped. */}
@@ -704,7 +707,7 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
           >
             {/* Only the number is shown; the accessible label explains the shortcut. */}
             {i < 9 ? (
-              <kbd className="sleazy-key" aria-label={`${isMac ? "Command" : "Control"} ${shortcut(i)}`}>
+              <kbd className="sleazy-key" aria-label={`Shortcut ${shortcut(i)}`}>
                 
                 {shortcut(i)}
               </kbd>
@@ -740,7 +743,7 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
               ) : null}
             </span>
             )}
-            {known?.repo ? <a className="sleazy-lib-source" href={`https://github.com/${known.repo}`} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`Source repository for ${label}`} title={`Source: ${known.repo}`}><HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={1.5} aria-hidden="true" /></a> : null}
+            {known?.repo ? <HoverDetail detail={`Source: ${known.repo}`}><a className="sleazy-lib-source" href={`https://github.com/${known.repo}`} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`Source repository for ${label}`} ><HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={1.5} aria-hidden="true" /></a></HoverDetail> : null}
           </li>
         );})}
         {taste.locked ? null : (

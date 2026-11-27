@@ -41,6 +41,7 @@ export function recordPersonalCopy(id:string,mode:string) {
   queue.push({...copyTraffic(),id:crypto.randomUUID(),componentId:id,mode,visitor:account.visitor});
   storage.setItem('sleazy-copy-outbox',JSON.stringify(queue.slice(-1000)),true);
   schedule();
+  window.dispatchEvent(new CustomEvent('sleazy-copy-queued',{detail:{componentId:id}}));
 }
 function dirty(){return readStored<Record<string,Change>>('sleazy-sync-dirty',{});}
 function revisions(){return readStored<Record<string,Preference>>('sleazy-sync-revisions',{});}
@@ -101,6 +102,10 @@ export async function synchronize() {
         if(!sent.ok && sent.status!==404)break;
         const latest=readStored<CopyEvent[]>('sleazy-copy-outbox',[]).filter(item=>item.id!==event.id);
         storage.setItem('sleazy-copy-outbox',JSON.stringify(latest),true);
+        if(sent.ok){
+          const result=await sent.json();
+          if(typeof result.copies==='number') window.dispatchEvent(new CustomEvent('sleazy-copy-confirmed',{detail:{componentId:event.componentId,copies:result.copies,pending:latest.filter(item=>item.componentId===event.componentId).length}}));
+        }
       }
       const pending=readStored<CopyEvent[]>('sleazy-copy-outbox',[]).filter(event=>!event.visitor||event.visitor===account.visitor);
       if(!pending.length) {

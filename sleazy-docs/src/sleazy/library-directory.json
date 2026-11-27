@@ -351,6 +351,7 @@
     "aliases": [
       "https://transitions.dev"
     ],
-    "repo": "Jakubantalik/transitions.dev"
+    "repo": "Jakubantalik/transitions.dev",
+    "galleryPath": "/imports/transitions"
   }
 ]

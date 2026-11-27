@@ -769,3 +769,22 @@ html[data-about-reveal]::view-transition-new(root) { animation: sleazy-about-the
 .sleazy-fit *, .sleazy-fit *::before, .sleazy-fit *::after { animation-iteration-count: 1 !important; }
 
 .sleazy-libs li:hover > a:not(.sleazy-lib-source), .sleazy-libs li:focus-within > a:not(.sleazy-lib-source) { color: var(--fg); }
+
+:root { --detail-delay: 450ms; }
+.sleazy-hover-detail { position: relative; }
+.sleazy-hover-detail::before { content: ""; position: absolute; left: 20%; right: 20%; bottom: 1px; height: 1px; border-radius: 1px; background: currentColor; opacity: 0; transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+@media (hover:hover) and (pointer:fine) {
+ .sleazy-hover-detail:hover::before { opacity: .35; transform: scaleX(1); transition: transform var(--detail-delay) linear, opacity 100ms; }
+ .sleazy-hover-detail[data-popup-open]::before { opacity: 0; transition: opacity 120ms; }
+}
+.sleazy-hover-detail:focus-visible { outline: 2px solid var(--subtle); outline-offset: 3px; }
+.sleazy-detail-positioner { z-index: 100; }
+.sleazy-detail-popup { max-width: min(320px,calc(100vw - 24px)); padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--glass-strong); backdrop-filter: blur(10px); color: var(--fg); box-shadow: 0 3px 12px rgb(0 0 0 / .12); font-size: 11px; line-height: 1.4; transition: opacity 120ms; }
+.sleazy-detail-popup[data-starting-style], .sleazy-detail-popup[data-ending-style] { opacity: 0; }
+.sleazy-group-parent .sleazy-hover-detail { width: 24px; height: 30px; border-radius: 6px; flex: none; }
+.sleazy-group-parent .sleazy-hover-detail:hover { background: color-mix(in srgb,var(--fg) 12%,transparent); color: var(--fg); }
+@media(prefers-reduced-motion:reduce) { .sleazy-hover-detail:hover::before { transform: none; transition: opacity var(--detail-delay); } }
+
+.sleazy-search-status[data-empty] { position: fixed; bottom: max(16px,env(safe-area-inset-bottom)); left: 96px; right: 24px; z-index: 2; margin: 0; width: auto; max-width: calc(100vw - 120px); padding: 10px 0 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--glass-strong); color: var(--dim); pointer-events: none; }
+@media(max-width:600px) { .sleazy-search-status[data-empty] { left: 64px; max-width: calc(100vw - 80px); font-size: 11px; } }
+@media(pointer:coarse) { .sleazy-group-parent .sleazy-hover-detail { min-height:44px; width:32px; } }

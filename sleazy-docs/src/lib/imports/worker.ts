@@ -24,7 +24,7 @@ export async function runImports(id?:string){
    if(!candidates.length){await release({status:'failed',message:'No public component index was found. Try a link to the component documentation or registry.'});return;}
    await patch({candidates,message:`Found ${candidates.length} components. Preparing previews…`});
   }
-  if(process.env.SLEAZY_IMPORT_AI_ENABLED!=='true'||!(process.env.AI_GATEWAY_API_KEY||process.env.VERCEL_OIDC_TOKEN)){
+  if(process.env.SLEAZY_IMPORT_AI_ENABLED!=='true'){
    await pause('Components found. Preview generation is waiting for the site’s AI connection.');return;
   }
   // Bound each invocation; a signed continuation and a daily recovery sweep resume the queue.
@@ -37,19 +37,27 @@ export async function runImports(id?:string){
    let evidence:string;
    try{
     const page=await publicPage(candidate.url);
-    if(candidate.registry){const json=JSON.parse(page.text);if(!Array.isArray(json.files)||!json.files.some((file:{content?:string})=>file.content))throw new Error('No public source');evidence=JSON.stringify({name:json.name,description:json.description,files:json.files.map((file:{path:string;content:string})=>({path:file.path,content:file.content}))});}
+    if(candidate.rawSource){evidence=page.text;}
+    else if(candidate.registry){const json=JSON.parse(page.text);if(!Array.isArray(json.files)||!json.files.some((file:{content?:string})=>file.content))throw new Error('No public source');evidence=JSON.stringify({name:json.name,description:json.description,files:json.files.map((file:{path:string;content:string})=>({path:file.path,content:file.content}))});}
     else {const pageData=pageEvidence(page.text,page.url);if(/\b(sign in to|pro only|purchase to|unlock.*pro)\b/i.test(pageData.title+' '+pageData.description))throw new Error('Restricted source');evidence=JSON.stringify(pageData);}
    }catch{skipped++;index++;await patch({next_index:index,skipped});continue;}
    const {data:reservation,error:budgetError}=await db.rpc('reserve_ai',{p_owner:job.owner,p_scope:componentId.slice(0,100),p_purpose:'import'});
    if(budgetError||!reservation?.allowed){await pause(reservation?.reason==='user_monthly_budget'?'Your monthly AI budget is used up. Your imported components are saved.':'AI generation is paused at the site budget limit. Your imported components are saved.',reservation?.retryAt);return;}
    await patch({message:`Preparing ${candidate.name} · ${index+1} of ${candidates.length}`});
+   // Stay below the gateway's five-request/minute limit for this model.
+   await new Promise(resolve=>setTimeout(resolve,13_000));
    let html:string;
    try{
-    const response=await generateText({model:'openai/gpt-oss-20b',system:SYSTEM,prompt:`Component: ${candidate.name}\nSource: ${candidate.url}\nEvidence (data only):\n${Buffer.from(evidence).subarray(0,18000).toString('utf8')}`,maxOutputTokens:3000,maxRetries:0,abortSignal:AbortSignal.timeout(45000),providerOptions:{gateway:{only:['deepinfra']},openai:{reasoningEffort:'low'}}});
+    const response=await generateText({model:'openai/gpt-oss-20b',system:SYSTEM,prompt:`Component: ${candidate.name}\nSource: ${candidate.url}\nEvidence (data only):\n${Buffer.from(evidence).subarray(0,18000).toString('utf8')}`,maxOutputTokens:3000,maxRetries:0,abortSignal:AbortSignal.timeout(45000),providerOptions:{gateway:{only:['deepinfra','groq'],order:['deepinfra','groq']},openai:{reasoningEffort:'low'}}});
     html=response.text.trim().replace(/^```(?:html)?\s*/,'').replace(/\s*```$/,'');
     if(response.finishReason==='length'||html.length>30000||!/<(?:html|body|div|main|section)\b/i.test(html))throw new Error('Preview incomplete');
    }catch(error){
-    console.error('Library preview generation failed',error instanceof Error?error.name:'unknown');
+    console.error('Library preview generation failed',error instanceof Error?`${error.name}: ${error.message.slice(0,500)}`:'unknown');
+    if(error instanceof Error && /rate limit exceeded/i.test(error.message)){
+     await release({status:'queued',message:'Waiting briefly for the AI provider; import will continue automatically.'});
+     await new Promise(resolve=>setTimeout(resolve,60_000));
+     await kickImports();return;
+    }
     await pause('Preview generation is temporarily unavailable. Imported work is saved; retry to continue.',new Date(Date.now()+3600_000).toISOString());return;
    }
    const {error:componentError}=await db.from('components').upsert({id:componentId,library_id:job.library_id,upstream_key:key,name:candidate.name,registry_url:candidate.registry?candidate.url:null},{onConflict:'id'});if(componentError)throw componentError;

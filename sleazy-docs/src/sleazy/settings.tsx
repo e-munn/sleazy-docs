@@ -1,4 +1,5 @@
 "use client";
+import {HoverDetail} from "./hover-detail";
 import { storage } from "./storage";
 
 import {
@@ -118,7 +119,7 @@ export function Settings({ expanded, instant }: { expanded: boolean; instant?: b
               <p id={`setting-${key}`}>{OPTIONS[key].label}</p>
               <div className={key === "copy" ? "sleazy-copy-options" : "sleazy-segments"} role="radiogroup" aria-labelledby={`setting-${key}`}>
                 {Object.entries(OPTIONS[key].choices).map(([value,label])=>(
-                  <button key={value} type="button" role="radio" aria-checked={values[key]===value} aria-label={label} title={label}
+                  <HoverDetail key={value} detail={label}><button type="button" role="radio" aria-checked={values[key]===value} aria-label={label}
                     tabIndex={values[key]===value?0:-1}
                     onKeyDown={event=>{
                       if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(event.key))return;
@@ -128,7 +129,7 @@ export function Settings({ expanded, instant }: { expanded: boolean; instant?: b
                     }} onClick={()=>choose(key,value)}>
                     {key==="size" ? <span>{value[0].toUpperCase()}</span> : <HugeiconsIcon icon={ICONS[value]} size={16} strokeWidth={1.7}/>}
                     {key==="copy" ? <span>{label}</span>:null}
-                  </button>
+                  </button></HoverDetail>
                 ))}
               </div>
             </div>
