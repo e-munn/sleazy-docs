@@ -1,4 +1,5 @@
 "use client";
+import { useCountArrival } from "./count-arrival";
 import {arrange} from "./ranking";
 import { storage } from "./storage";
 import Link from "next/link";
@@ -206,6 +207,8 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
   const items = useMemo(() => supplied.map(item => ({...item,id:item.id || `${libraryId}/${item.name}`})), [supplied,libraryId]);
   const [breakdown,setBreakdown]=useState<Record<string,{visitor:number;agent:number}>>({});
   const [counts,setCounts] = useState<Record<string,number>|null>(null);
+  const gridRef = useRef<HTMLElement>(null);
+  useCountArrival(gridRef, counts !== null);
   useEffect(()=>{
     let active=true;
     const load=async()=>{
@@ -310,7 +313,7 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
   }
 
   return (
-    <main className="sleazy-grid" onKeyDown={moveFocus}>
+    <main ref={gridRef} className="sleazy-grid" onKeyDown={moveFocus}>
       <h1 className="sleazy-sep sleazy-library-sep">{libraryName || searchLibraries[libraryId]?.name || libraryId.replace(/^registry\./, "")}</h1>
       {q && !shown.length ? <p className="sleazy-search-empty">No matches in this library for “{q}”.</p> : null}
       {copyError ? <p role="alert" className="sleazy-copy-error">{copyError}</p> : null}
@@ -353,7 +356,7 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
             <span>{item.name}{libraryId === "all" ? <small className="sleazy-item-library">{searchLibraries[item.id!.split("/")[0]]?.name}</small> : null}</span>
             <span className="sleazy-icons" title={counts ? `Total copy activity: ${breakdown[item.id!]?.visitor??0} visitor copies · ${breakdown[item.id!]?.agent??0} AI-test copies. Visitor traffic is unmarked, not verified human.` : "Copy count unavailable"}>
               {counts ? <small className="sleazy-activity-label">Activity</small> : null}
-              {counts ? new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1}).format(counts[item.id!]??0) : "—"}
+              <span className="sleazy-count-value" style={{display:"inline-block",fontVariantNumeric:"tabular-nums"}}>{counts ? new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1}).format(counts[item.id!]??0) : "—"}</span>
               <HugeiconsIcon icon={CursorMagicSelection03Icon} size={13} strokeWidth={2} aria-hidden="true" />
             </span>
           </div>

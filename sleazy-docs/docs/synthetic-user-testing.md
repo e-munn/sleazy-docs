@@ -1,6 +1,6 @@
 # Synthetic usability and demand test
 
-Current limitation: production click tracking is not configured. Record results locally; do not assume that UI clicks reached Supabase. Synthetic choices are a task-dependent prior, not measured human popularity.
+Production copy tracking was verified on November 27, 2026: a browser copy of shadcn/button reached Supabase with traffic_kind=agent and the matching test_run. Continue recording results locally; UI-only testing cannot prove every event reached the database. Synthetic choices are a task-dependent prior, not measured human popularity.
 
 ## Copy into Codex on the test machine
 
