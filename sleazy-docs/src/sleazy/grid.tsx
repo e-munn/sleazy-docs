@@ -165,7 +165,7 @@ export function Nav({ name }: { name: string }) {
                 </kbd>
               </span>
             </button>
-                <Sidebar open={menu} offset={offset} instant={instant} site={name} onAbout={openAbout} />
+                <Sidebar open={menu} offset={offset} instant={instant} site={name} onAbout={openAbout} onBrowse={keyboard => { setInstant(keyboard); setMenu(false); setOffset(null); }} />
                 <Settings expanded={menu} instant={instant} />
                 <UserToast />
                 <Sync />

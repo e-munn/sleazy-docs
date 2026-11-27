@@ -11,7 +11,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { Add01Icon, AiMagicIcon, Copy01Icon, Tick02Icon, ArrowLeft01Icon, ArrowRight01Icon, ArrowUpRight01Icon, CommandIcon, Delete02Icon, DrawingCompassIcon, Link01Icon, MoreHorizontalIcon, Tag01Icon } from "@hugeicons-pro/core-stroke-rounded";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { remember } from "./identity";
 import { HATCH, INKLING, SLEAZY } from "./sites";
 
@@ -224,7 +224,7 @@ function merge(first: Library[], rest: Library[]) {
 
 const shortcut = (i: number) => i + 1;
 
-export function Sidebar({ open, offset, instant, site, onAbout }: { open: boolean; offset: number | null; instant?: boolean; site: string; onAbout: () => void }) {
+export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { open: boolean; offset: number | null; instant?: boolean; site: string; onAbout: () => void; onBrowse: (keyboard: boolean) => void }) {
   const router = useRouter();
   const pathname = usePathname();
   const [tastes, setTastes] = useState<Taste[]>([{ id: "mine", name: "Mine", libraries: DEFAULTS }, ...PRESETS]);
@@ -547,6 +547,16 @@ export function Sidebar({ open, offset, instant, site, onAbout }: { open: boolea
     dialog.current?.close();
   }
 
+  function browse(event: MouseEvent<HTMLAnchorElement>) {
+    // Opening another tab should leave this sidebar exactly as it was.
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    clearTimeout(pending.current);
+    clearTimeout(settling.current);
+    setKitInfoDismissed(true);
+    try { sessionStorage.removeItem("sleazy-reopen"); } catch {}
+    onBrowse(event.detail === 0);
+  }
+
   function move(from: number, to: number) {
     const next = [...libs];
     next.splice(to, 0, ...next.splice(from, 1));
@@ -580,7 +590,7 @@ export function Sidebar({ open, offset, instant, site, onAbout }: { open: boolea
       <div className="sleazy-taste-nav sleazy-group-parent" data-selected={allSelected || undefined}>
         <kbd className="sleazy-key" aria-label="Command 0"><HugeiconsIcon icon={CommandIcon} size={12} strokeWidth={2}/>0</kbd>
         <div className="sleazy-group-info-anchor" onKeyDown={event=>{if(event.key==="Escape"){setKitInfoDismissed(true);event.stopPropagation();}}}>
-          <Link className="sleazy-group-badge" prefetch={true} aria-current={allSelected ? "page" : undefined} onClick={()=>setKitInfoDismissed(true)} href={allHref(tastes[current])} aria-label={`All ${tastes[current]?.name} components`}>
+          <Link className="sleazy-group-badge" prefetch={true} aria-current={allSelected ? "page" : undefined} onClick={browse} href={allHref(tastes[current])} aria-label={`All ${tastes[current]?.name} components`}>
           <span className="sleazy-taste-name-window"><span ref={nameTrack} className="sleazy-taste-name-track">{tastes.map((taste, index) => <span key={taste.id} className="sleazy-taste-name" aria-hidden={index !== current}>{index === current && kitCopied ? <Stream key={kitAttempt.current} text="Copied group for AI"/> : index === current && kitCopyError ? <span role="alert">Could not copy. Retry</span> : taste.name}</span>)}</span></span>
           </Link>
           <button type="button" className="sleazy-group-copy" data-hint="Copy taste kit for AI" aria-label={`Copy ${tastes[current]?.name} taste kit for AI`} onClick={copyKit}><HugeiconsIcon icon={kitCopied?Tick02Icon:Copy01Icon} size={14}/></button>
@@ -632,7 +642,7 @@ export function Sidebar({ open, offset, instant, site, onAbout }: { open: boolea
                 {shortcut(i)}
               </kbd>
             ) : null}
-            <Link href={lib.href} prefetch={t === current ? true : false} draggable={false} title={known ? `${known.name} · ${label}` : lib.name} aria-current={mounted && isHere(lib.href, pathname) ? "page" : undefined}>
+            <Link href={lib.href} onClick={browse} prefetch={t === current ? true : false} draggable={false} title={known ? `${known.name} · ${label}` : lib.name} aria-current={mounted && isHere(lib.href, pathname) ? "page" : undefined}>
               {label}
             </Link>
             {known?.repo ? <a className="sleazy-lib-source" href={`https://github.com/${known.repo}`} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`Source repository for ${label}`} title={`Source: ${known.repo}`}><HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={1.5} aria-hidden="true" /></a> : null}
