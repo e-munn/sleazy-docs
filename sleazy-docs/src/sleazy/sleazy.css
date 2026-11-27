@@ -285,7 +285,7 @@ html.light {
   transition: transform 300ms var(--ease-drawer);
   pointer-events: none;
 }
-.sleazy-sidebar[data-open] { transform: none; pointer-events: auto; }
+.sleazy-sidebar[data-open] { transform: none; pointer-events: auto; box-shadow: 4px 0 16px -6px rgb(0 0 0 / .10); }
 /* Rows touch edge to edge, so the hover never drops between them. */
 .sleazy-libs { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .sleazy-libs li { position: relative; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 16px; cursor: grab; }
