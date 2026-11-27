@@ -1,0 +1,715 @@
+/* Motion tokens (Emil Kowalski's curves): ease-out for entering, leaving and feedback; ease-in-out
+   for on-screen movement; the drawer curve for things that slide like sheets. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Theme. Dark is the default: each app's globals set --bg, --fg, --dim and --line, and these
+   add Sleazy's own surfaces. The settings menu adds .light (or .dark) to <html>; .light swaps
+   every color below, plus shadcn's tokens so the live demos follow. */
+html:root { --line: #151515; }
+:root {
+  --s1: #0a0a0a; --s2: #111; --s3: #1a1a1a; --line-strong: #242424;
+  --field: #121212; --field-focus: #181818; --faint: #555; --subtle: #777; --soft: #bbb;
+  --sidebar-glass: rgb(0 0 0 / 0.53); --glass: rgb(0 0 0 / 0.6); --glass-strong: rgb(10 10 10 / 0.85);
+  --warn-bg: rgb(28 20 7 / 0.85); --warn-fg: #fde68a; --warn-strong: #fff; --warn-dim: #a8a29e; --warn-hover: rgb(255 255 255 / 0.08);
+  --ok-fg: #86efac; --amber: #fbbf24; --about-shadow: rgb(0 0 0 / 0.8);
+}
+html.light {
+  color-scheme: light;
+  --bg: #fff; --fg: #111; --dim: #6b6b6b; --line: #f0f0f0;
+  --s1: #fafafa; --s2: #f4f4f5; --s3: #ebebec; --line-strong: #e4e4e7;
+  --field: #f4f4f5; --field-focus: #ebebec; --faint: #a1a1aa; --subtle: #8a8a8a; --soft: #3f3f46;
+  --sidebar-glass: rgb(255 255 255 / 0.63); --glass: rgb(255 255 255 / 0.7); --glass-strong: rgb(255 255 255 / 0.92);
+  --warn-bg: rgb(255 251 235 / 0.95); --warn-fg: #92400e; --warn-strong: #451a03; --warn-dim: #a16207; --warn-hover: rgb(0 0 0 / 0.06); --ok-fg: #15803d; --amber: #c2410c; --about-shadow: rgb(255 255 255 / 0.9);
+  --background: oklch(1 0 0); --foreground: oklch(0.145 0 0); --card: oklch(1 0 0); --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0); --popover-foreground: oklch(0.145 0 0); --primary: oklch(0.205 0 0); --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0); --secondary-foreground: oklch(0.205 0 0); --muted: oklch(0.97 0 0); --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0); --accent-foreground: oklch(0.205 0 0); --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0); --input: oklch(0.922 0 0); --ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.985 0 0); --sidebar-foreground: oklch(0.145 0 0); --sidebar-primary: oklch(0.205 0 0); --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0); --sidebar-accent-foreground: oklch(0.205 0 0); --sidebar-border: oklch(0.922 0 0); --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* The nav holds only the name. */
+.sleazy-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 64px;
+  /* Title, search, icons: search takes all the room between the two. */
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  /* Clears the 48px rail on the left. */
+  padding: 0 24px 0 72px;
+  background: var(--bg, #000);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+}
+.sleazy-nav a { color: inherit; text-decoration: none; }
+.sleazy-nav-start { display: flex; align-items: center; gap: 10px; justify-self: start; }
+.sleazy-nav-icons { display: flex; gap: 6px; justify-self: end; }
+
+/* Search sits in the middle of the bar: the icon, then a bare input with only an underline. */
+.sleazy-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 40px;
+}
+/* The icon sits inside the field, at its left, very faint. */
+.sleazy-search svg { position: absolute; left: 14px; color: var(--faint); pointer-events: none; }
+.sleazy-search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px 0 46px;
+  border: 0;
+  border-radius: 8px;
+  /* No underline: a very faint fill marks the field. */
+  background: var(--field);
+  color: var(--fg, #fff);
+  caret-color: var(--fg, #fff);
+  font: inherit;
+  font-size: 24px;
+  font-weight: 400;
+  outline: 0;
+  transition: background-color 120ms;
+}
+.sleazy-search input::-webkit-search-cancel-button { display: none; }
+.sleazy-search input:focus { background: var(--field-focus); }
+.sleazy-nav-icons button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--dim, #888);
+  cursor: pointer;
+}
+.sleazy-nav-icons button:hover, .sleazy-nav-icons button:focus-visible { background: var(--s2); color: var(--fg, #fff); outline: 0; }
+
+.sleazy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--sleazy-card, 300px), 1fr));
+  gap: 20px;
+  padding: 20px 48px 20px 96px;
+}
+
+.sleazy-tile {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 1px solid var(--line, #222);
+  border-radius: 6px;
+  background: var(--bg, #000);
+  color: var(--fg, #fff);
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+}
+.sleazy-tile:hover:not([data-spent]), .sleazy-tile:focus-visible { background: var(--s1); outline: 0; }
+
+/* Press: the card sinks, then springs back. */
+.sleazy-tile { transition: transform 160ms var(--ease-out); }
+.sleazy-tile:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .sleazy-tile, .sleazy-tile:active { transform: none; } }
+
+.sleazy-preview {
+  position: absolute;
+  inset: 20px;
+  pointer-events: none;
+}
+/* At least as wide as the card (so full-width parts fill it), wider if the content needs it.
+   Fit scales it down to the card when it's too big. */
+.sleazy-fit {
+  position: absolute;
+  transform-origin: 0 0;
+  min-width: 100%;
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Hover: a gray wash over the card, and the copy icon top right. */
+.sleazy-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(128 128 128 / 0.16);
+  opacity: 0;
+  transition: opacity 120ms;
+  pointer-events: none;
+}
+.sleazy-tile:hover:not([data-spent]) .sleazy-overlay, .sleazy-tile:focus-visible .sleazy-overlay { opacity: 1; }
+/* Released after a copy: the hover look drops at once. */
+.sleazy-tile[data-spent]:not(:active) .sleazy-overlay { opacity: 0; transition: none; }
+.sleazy-tile:active .sleazy-overlay { background: rgb(128 128 128 / 0.24); }
+
+/* Copied: the preview blurs under a green tint. */
+.sleazy-done {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(34 197 94 / 0.06);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 240ms;
+  pointer-events: none;
+}
+.sleazy-tile[data-copied] .sleazy-done { opacity: 1; transition-duration: 120ms; }
+
+.sleazy-copy {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--glass);
+  color: var(--fg, #fff);
+  opacity: 0;
+  transition: opacity 120ms;
+  pointer-events: none;
+}
+.sleazy-copy-icons { display: grid; place-items: center; width: 16px; height: 16px; }
+.sleazy-copy-icons > * { grid-area: 1 / 1; transition: transform 200ms var(--ease-out), opacity 160ms var(--ease-out), filter 160ms var(--ease-out); }
+.sleazy-tile:hover:not([data-spent]) .sleazy-copy, .sleazy-tile:focus-visible .sleazy-copy, .sleazy-tile[data-copied] .sleazy-copy { opacity: 1; }
+
+/* The label streams in letter by letter, each one coming out of a blur. */
+.sleazy-stream { display: flex; padding-right: 2px; color: var(--ok-fg); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.sleazy-stream > span { opacity: 0; filter: blur(4px); transform: translateX(-2px); animation: sleazy-stream 50ms var(--ease-out) forwards; }
+@keyframes sleazy-stream { to { opacity: 1; filter: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sleazy-stream > span { animation: none; opacity: 1; filter: none; transform: none; } }
+
+/* Morph: the copy icon spins out small and blurred while the check springs in. */
+.sleazy-check-icon { color: #22c55e; opacity: 0; transform: scale(0.4) rotate(-45deg); filter: blur(2px); }
+.sleazy-tile[data-copied] .sleazy-copy-icon { opacity: 0; transform: scale(0.4) rotate(45deg); filter: blur(2px); }
+.sleazy-tile[data-copied] .sleazy-check-icon { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) { .sleazy-copy-icons > * { transform: none !important; filter: none !important; } }
+
+/* Stand-in visual for tiles with no preview yet. */
+.sleazy-fake { width: 60%; height: 40%; border: 1px solid var(--line, #222); border-radius: 4px; background: var(--s2); }
+
+/* Title and icons sit below the card, outside it. */
+.sleazy-tile { width: 100%; display: block; }
+.sleazy-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px 0;
+  font-size: 14px;
+  color: var(--dim, #888);
+}
+.sleazy-icons { display: flex; align-items: center; gap: 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+
+/* Settings dropdown, under its button, aligned to the right edge. */
+/* Settings: pinned to the bottom of the rail. Closed, it is the rail's width and shows the gear;
+   with the sidebar open it widens across it and the label appears. Its menu opens upward. */
+.sleazy-settings { position: fixed; bottom: 0; left: 0; z-index: 41; width: 48px; border-top: 1px solid var(--line, #222); border-right: 1px solid var(--line, #222); background: var(--bg, #000); transition: width 300ms var(--ease-drawer); }
+.sleazy-settings[data-expanded] { width: 308px; background: var(--sidebar-glass); backdrop-filter: blur(10px); }
+.sleazy-settings > button { display: flex; align-items: center; gap: 12px; width: 100%; height: 48px; padding: 0 0 0 15px; overflow: hidden; border: 0; background: none; color: var(--dim, #888); font: inherit; white-space: nowrap; cursor: pointer; }
+.sleazy-settings > button:hover, .sleazy-settings > button:focus-visible, .sleazy-settings > button[aria-expanded="true"] { background: var(--s2); color: var(--fg, #fff); outline: 0; }
+/* The gear keeps its size; the hidden label must not squeeze it in the narrow rail. */
+.sleazy-settings > button svg { flex: none; }
+.sleazy-settings-label { opacity: 0; transition: opacity 120ms; }
+.sleazy-settings[data-expanded] .sleazy-settings-label { opacity: 1; transition-delay: 80ms; }
+@media (prefers-reduced-motion: reduce) { .sleazy-settings { transition: none; } }
+.sleazy-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 8px;
+  z-index: 30;
+  width: 200px;
+  padding: 4px;
+  border: 1px solid var(--line, #222);
+  border-radius: 8px;
+  background: var(--s1);
+  font-size: 13px;
+  font-weight: 400;
+}
+/* Icon, label, then the tick for the current choice. */
+.sleazy-menu button[role="menuitemradio"] > svg:first-child { flex: none; color: var(--dim, #888); }
+.sleazy-menu button[role="menuitemradio"] > span { flex: 1; }
+.sleazy-menu [role="group"] + [role="group"] { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line, #222); }
+.sleazy-menu p { margin: 0; padding: 6px 8px 4px; color: var(--dim, #888); font-size: 12px; }
+.sleazy-menu button[role="menuitemradio"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--fg, #fff);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sleazy-menu button[role="menuitemradio"]:hover, .sleazy-menu button[role="menuitemradio"]:focus-visible { background: var(--s3); outline: 0; }
+
+/* Sidebar: a full-height menu that slides in from the left edge, over the nav. */
+.sleazy-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 48px;
+  /* Over the nav and its search bar; the rail (41) still sits on top of the sidebar's edge. */
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  padding: 0 0 56px;
+  border-right: 1px solid var(--line, #222);
+  /* Lightly frosted, with more of the gallery visible behind it. */
+  background: var(--sidebar-glass);
+  backdrop-filter: blur(10px);
+  font-size: 15px;
+  font-weight: 400;
+  transform: translateX(-100%);
+  transition: transform 300ms var(--ease-drawer);
+  pointer-events: none;
+}
+.sleazy-sidebar[data-open] { transform: none; pointer-events: auto; }
+/* Rows touch edge to edge, so the hover never drops between them. */
+.sleazy-libs { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.sleazy-libs li { position: relative; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 16px; cursor: grab; }
+.sleazy-libs li:hover, .sleazy-libs li:focus-within { background: var(--s2); }
+.sleazy-libs li[data-dragging] { opacity: 0.4; }
+.sleazy-libs a { flex: 1; min-width: 0; overflow: hidden; color: var(--dim, #888); line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; outline: 0; }
+.sleazy-libs a:hover, .sleazy-libs a:focus-visible, .sleazy-libs a[aria-current="page"] { color: var(--fg, #fff); }
+.sleazy-key { display: inline-flex; flex: none; align-items: center; gap: 2px; height: 20px; padding: 0 5px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--s1); color: var(--subtle); font: inherit; font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
+.sleazy-lib-options > button, .sleazy-lib-new, .sleazy-lib-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--dim, #888);
+  font: inherit;
+  cursor: pointer;
+}
+.sleazy-lib-options > button { justify-content: center; width: 28px; height: 28px; opacity: 0; }
+.sleazy-libs li:hover .sleazy-lib-options > button, .sleazy-lib-options > button:focus-visible, .sleazy-lib-options > button[aria-expanded="true"] { opacity: 1; }
+.sleazy-lib-options > button:hover, .sleazy-lib-options > button[aria-expanded="true"] { background: var(--s3); color: var(--fg, #fff); }
+.sleazy-lib-menu { position: absolute; top: 34px; right: 4px; z-index: 1; padding: 4px; border: 1px solid var(--line, #222); border-radius: 8px; background: var(--s1); }
+.sleazy-lib-menu button { height: 30px; padding: 0 10px; color: #f87171; }
+.sleazy-lib-menu button:hover, .sleazy-lib-menu button:focus-visible { background: var(--s3); outline: 0; }
+.sleazy-libs li.sleazy-lib-add { padding: 0; }
+.sleazy-lib-new { width: 100%; height: 40px; padding: 0 16px; border-radius: 0; }
+.sleazy-lib-new:hover, .sleazy-lib-new:focus-visible { background: var(--s2); color: var(--fg, #fff); outline: 0; }
+/* Add dialog: link, then name, then a row of suggestions.
+   margin: auto centers it; Tailwind's reset would otherwise pin it to the top left. */
+.sleazy-dialog { margin: auto; width: min(420px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--line, #222); border-radius: 12px; background: var(--s1); color: var(--fg, #fff); font-size: 15px; }
+.sleazy-dialog::backdrop { background: rgb(0 0 0 / 0.6); backdrop-filter: blur(4px); }
+.sleazy-dialog form { display: flex; flex-direction: column; gap: 14px; }
+/* Dialog fields mirror the search bar: faint fill, an icon inside on the left, no label.
+   The box is the field, so a name badge and the text can sit in it together. */
+.sleazy-field { position: relative; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 40px; border-radius: 8px; background: var(--field); transition: background-color 120ms, opacity 120ms; }
+.sleazy-field:focus-within { background: var(--field-focus); }
+.sleazy-field:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
+.sleazy-field > svg { position: absolute; left: 12px; color: var(--faint); pointer-events: none; }
+.sleazy-field input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--fg, #fff); font: inherit; font-size: 15px; outline: 0; }
+.sleazy-field input::placeholder { color: var(--faint); }
+/* The AI-suggested name, as a badge. */
+.sleazy-preset { display: inline-flex; flex: none; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--s3); color: var(--fg, #fff); font: inherit; font-size: 14px; cursor: text; }
+.sleazy-preset svg { color: var(--dim, #888); }
+.sleazy-field:focus-within .sleazy-preset { border-color: var(--subtle); }
+/* Footer actions with their keys inside, after Dia: Cancel esc, Save ⏎. */
+.sleazy-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.sleazy-btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 6px 0 14px; border: 0; border-radius: 9px; background: var(--s3); color: var(--fg, #fff); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 120ms, opacity 120ms; }
+.sleazy-btn:hover, .sleazy-btn:focus-visible { background: var(--line-strong); outline: 0; }
+.sleazy-btn kbd { display: grid; min-width: 22px; height: 22px; place-items: center; padding: 0 6px; border-radius: 6px; background: rgb(128 128 128 / 0.18); color: var(--dim, #888); font: inherit; font-size: 12px; font-weight: 500; }
+.sleazy-btn-save { background: #16a34a; color: #fff; }
+.sleazy-btn-save:hover, .sleazy-btn-save:focus-visible { background: #22c55e; }
+.sleazy-btn-save kbd { background: rgb(255 255 255 / 0.2); color: #fff; }
+.sleazy-btn-save:disabled { opacity: 0.35; cursor: default; }
+.sleazy-btn-save:disabled:hover { background: #16a34a; }
+.sleazy-dialog-hint { margin: -4px 0 0; color: var(--dim, #888); font-size: 13px; }
+/* Suggestions: a list that slides in item by item when the dialog opens. */
+.sleazy-suggest { padding-top: 12px; border-top: 1px solid var(--line, #222); }
+.sleazy-suggest > p { margin: 0 0 6px; color: var(--dim, #888); font-size: 13px; }
+.sleazy-suggest ul { display: flex; flex-direction: column; margin: 0 -8px; padding: 0; list-style: none; }
+.sleazy-suggest li { opacity: 0; animation: sleazy-suggest 260ms var(--ease-out) forwards; }
+@keyframes sleazy-suggest { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sleazy-suggest li { opacity: 1; animation: none; } }
+.sleazy-suggest button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 36px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--fg, #fff); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.sleazy-suggest button:hover, .sleazy-suggest button:focus-visible { background: var(--s3); outline: 0; }
+.sleazy-suggest small { color: var(--faint); font-size: 12px; }
+/* A short message at the foot of the sidebar, such as the ten-library limit. */
+.sleazy-note { position: absolute; right: 12px; bottom: 56px; left: 12px; margin: 0; padding: 10px 12px; border: 1px solid var(--line, #222); border-radius: 8px; background: var(--s1); color: var(--fg, #fff); font-size: 14px; animation: sleazy-note 180ms var(--ease-out); }
+@keyframes sleazy-note { from { opacity: 0; transform: translateY(6px); } }
+
+/* AI SDK cards: the example code itself is the preview. */
+.sleazy-code { margin: 0; color: var(--soft); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: left; white-space: pre; }
+.sleazy-credit { margin: 0; padding: 8px 48px 32px 96px; color: var(--faint); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .sleazy-sidebar { transition: none; } }
+
+/* A live embed at a natural width with its own height, so the card zooms to the component.
+   Demos that fill their container get a fixed app-sized frame instead. */
+.sleazy-embed { width: max-content; min-width: 280px; max-width: 520px; max-height: 520px; overflow: hidden; text-align: left; }
+.sleazy-embed[data-frame] { width: 640px; height: 420px; }
+
+/* The sidebar rail: the full height of the left edge, the icon in its middle. */
+.sleazy-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line, #222);
+  background: var(--bg, #000);
+  color: var(--dim, #888);
+  cursor: pointer;
+  touch-action: none;
+}
+.sleazy-rail:hover, .sleazy-rail:focus-visible, .sleazy-rail[aria-expanded="true"] { background: var(--s1); color: var(--fg, #fff); outline: 0; }
+
+/* One-time warning toast: details saved to this browser only, under a made-up name. */
+.sleazy-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(620px, calc(100vw - 96px));
+  padding: 12px 12px 12px 16px;
+  border: 1px solid rgb(251 191 36 / 0.25);
+  border-radius: 10px;
+  background: var(--warn-bg);
+  backdrop-filter: blur(24px);
+  color: var(--warn-fg);
+  font-size: 14px;
+  line-height: 1.45;
+  transform: translateX(-50%);
+  transition: opacity 400ms ease, transform 400ms ease;
+  @starting-style { opacity: 0; transform: translate(-50%, 100%); }
+}
+.sleazy-toast > svg { flex: none; color: #fbbf24; }
+.sleazy-toast p { flex: 1; margin: 0; }
+.sleazy-toast b { color: var(--warn-strong); font-weight: 600; }
+.sleazy-toast-real { flex: none; height: 32px; padding: 0 12px; border: 0; border-radius: 7px; background: #fbbf24; color: #1c1407; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.sleazy-toast-real:hover, .sleazy-toast-real:focus-visible { background: #fcd34d; outline: 0; }
+.sleazy-toast-close { display: grid; flex: none; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--warn-dim); cursor: pointer; }
+.sleazy-toast-close:hover, .sleazy-toast-close:focus-visible { background: var(--warn-hover); color: var(--warn-strong); outline: 0; }
+@media (prefers-reduced-motion: reduce) { .sleazy-toast { @starting-style { opacity: 0; transform: translateX(-50%); } } }
+
+/* Order: a labeled dropdown at the right end of the nav. */
+.sleazy-order { position: relative; justify-self: end; }
+.sleazy-order > button { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border: 1px solid var(--line, #222); border-radius: 8px; background: none; color: var(--dim, #888); font: inherit; font-size: 14px; font-weight: 400; cursor: pointer; }
+.sleazy-order > button:hover, .sleazy-order > button:focus-visible, .sleazy-order > button[aria-expanded="true"] { border-color: var(--line-strong); background: var(--s2); color: var(--fg, #fff); outline: 0; }
+.sleazy-order-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; display: flex; flex-direction: column; width: 220px; padding: 4px; border: 1px solid var(--line, #222); border-radius: 8px; background: var(--glass-strong); backdrop-filter: blur(24px); font-size: 14px; font-weight: 400; }
+.sleazy-order-menu button { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--fg, #fff); font: inherit; text-align: left; cursor: pointer; }
+.sleazy-order-menu button:hover, .sleazy-order-menu button:focus-visible { background: var(--s3); outline: 0; }
+.sleazy-order-menu button > svg:first-child { color: var(--dim, #888); }
+.sleazy-order-menu button > span:not(.sleazy-auto) { flex: 1; }
+.sleazy-order-menu button > .sleazy-auto + small { flex: 1; }
+.sleazy-order-menu small { color: var(--subtle); font-size: 11px; }
+/* "Auto", wherever it shows, is a small, positive badge. One color to swap: blue now, green is 34 197 94. */
+.sleazy-auto { --badge: 59 130 246; padding: 2px 8px; border: 1px solid rgb(var(--badge) / 0.35); border-radius: 999px; background: rgb(var(--badge) / 0.14); color: rgb(var(--badge)); color: color-mix(in oklab, rgb(var(--badge)) 70%, white); font-size: 12px; font-weight: 500; line-height: 1.3; }
+/* The description of the option being rested on, at the foot of the menu. */
+.sleazy-order-desc { margin: 4px 0 0; padding: 10px 10px 8px; border-top: 1px solid var(--line, #222); color: var(--dim, #888); font-size: 13px; line-height: 1.45; animation: sleazy-desc 160ms var(--ease-out); }
+@keyframes sleazy-desc { from { opacity: 0; transform: translateY(-2px); } }
+
+/* Category separators: a small label and a thin line, spanning the whole row. */
+.sleazy-sep { display: flex; grid-column: 1 / -1; align-items: center; gap: 12px; margin: 12px 0 -4px; color: var(--dim, #888); font-size: 13px; font-weight: 500; }
+.sleazy-sep:first-child { margin-top: 0; }
+.sleazy-sep::after { flex: 1; height: 1px; background: var(--line, #222); content: ""; }
+
+/* Registry cards without a live preview: the component's title and what it does. */
+.sleazy-text-card { display: flex; flex-direction: column; gap: 8px; width: 320px; text-align: left; }
+.sleazy-text-card strong { color: var(--fg, #fff); font-size: 20px; font-weight: 600; }
+.sleazy-text-card p { display: -webkit-box; margin: 0; overflow: hidden; color: var(--dim, #888); font-size: 14px; line-height: 1.45; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.sleazy-empty { padding: 40px 48px 40px 96px; color: var(--dim, #888); }
+
+/* Sidebar header: the site's name; on hover "About ↗" streams out after it. Click for /about. */
+.sleazy-brand { display: flex; flex: none; align-items: center; gap: 8px; height: 64px; padding: 0 16px; border: 0; background: none; color: var(--fg, #fff); font: inherit; font-size: 14px; font-weight: 500; line-height: 1.4; text-align: left; cursor: pointer; }
+/* "About ↗": hidden until hover, then each letter (and the arrow) fades in from a blur, in turn. */
+.sleazy-brand-about { display: inline-flex; align-items: center; color: var(--dim, #888); font: inherit; line-height: inherit; }
+.sleazy-brand-about > * { opacity: 0; }
+.sleazy-brand-about svg { margin-left: 3px; }
+.sleazy-brand:focus-visible .sleazy-brand-about > * { animation: sleazy-stream 140ms var(--ease-out) forwards; animation-delay: calc(var(--i) * 28ms); }
+@media (hover: hover) and (pointer: fine) { .sleazy-brand:hover .sleazy-brand-about > * { animation: sleazy-stream 140ms var(--ease-out) forwards; animation-delay: calc(var(--i) * 28ms); } }
+@media (prefers-reduced-motion: reduce) { .sleazy-brand:hover .sleazy-brand-about > *, .sleazy-brand:focus-visible .sleazy-brand-about > * { animation: none; opacity: 1; } }
+.sleazy-brand:focus-visible { outline: 0; background: var(--s2); }
+.sleazy-libs { margin-top: 8px; }
+
+/* /about: the copy scrolls on the left; the backdrop, the shrunken screen and close stay put.
+   It follows the theme like the rest of Sleazy. */
+.sleazy-about { position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; background: var(--bg, #000); }
+.sleazy-about-bg { position: fixed; inset: 0; z-index: 0; }
+.sleazy-about-bg::after { content: ""; position: absolute; inset: 0; pointer-events: none; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.sleazy-about-copy { position: relative; z-index: 1; width: min(440px, 42vw); margin-left: clamp(32px, 8vw, 128px); padding: 26vh 0 22vh; text-shadow: 0 2px 24px var(--about-shadow); }
+.sleazy-about-hero h1 { margin: 0; color: var(--fg, #fff); font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.sleazy-about-lead { margin: 12px 0 24px; color: var(--dim, #888); font-size: 20px; line-height: 1.4; }
+.sleazy-about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sleazy-about-tags li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line, #222); border-radius: 999px; background: var(--glass-strong); color: var(--soft); font-size: 13px; text-shadow: none; opacity: 0; animation: sleazy-suggest 320ms var(--ease-out) forwards; animation-delay: calc(200ms + var(--i, 0) * 40ms); }
+.sleazy-about-tags li svg { flex: none; }
+/* The three features, each fading up as it scrolls in. */
+.sleazy-feature { margin-top: 30vh; opacity: 0; transform: translateY(24px); transition: opacity 600ms ease-out, transform 600ms var(--ease-out); }
+.sleazy-feature[data-shown] { opacity: 1; transform: none; }
+.sleazy-feature-icons { display: flex; align-items: center; gap: 16px; margin: 18px 0 0; padding: 0; list-style: none; }
+.sleazy-feature-icons li { display: flex; }
+/* Decorative marketing icons: matte slate medallions, separate from UI controls. */
+.sleazy-about-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgb(148 163 184 / .16); color: #cbd5e1; }
+html.light .sleazy-about-icon { background: rgb(100 116 139 / .12); color: #475569; }
+.sleazy-about-icon svg { color: inherit; }
+.sleazy-about-tags li { gap: 8px; padding: 4px 12px 4px 5px; cursor: default; }
+.sleazy-feature-icons { gap: 10px; }
+.sleazy-feature-icons .sleazy-about-icon { width: 34px; height: 34px; }
+.sleazy-feature h2 { margin: 14px 0 10px; color: var(--fg, #fff); font-size: 30px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+.sleazy-feature p { margin: 0; color: var(--soft); font-size: 17px; line-height: 1.55; }
+/* The shrunken screen, fixed on the right. Hovering lifts it and says it goes back. */
+.sleazy-about-frame { position: fixed; top: 50%; right: clamp(32px, 6vw, 96px); z-index: 1; overflow: hidden; padding: 0; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg, #000); box-shadow: 0 30px 80px rgb(0 0 0 / 0.35); cursor: pointer; transform: translateY(-50%); transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+.sleazy-about-frame:focus-visible { border-color: var(--subtle); box-shadow: 0 40px 100px rgb(0 0 0 / 0.5); outline: 0; transform: translateY(-50%) scale(1.02); }
+@media (hover: hover) and (pointer: fine) { .sleazy-about-frame:hover { border-color: var(--subtle); box-shadow: 0 40px 100px rgb(0 0 0 / 0.5); outline: 0; transform: translateY(-50%) scale(1.02); } }
+.sleazy-about-frame iframe { display: block; border: 0; transform-origin: 0 0; pointer-events: none; }
+.sleazy-about-return { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgb(0 0 0 / 0.55); backdrop-filter: blur(3px); color: #fff; font-size: 16px; font-weight: 500; opacity: 0; transition: opacity 160ms; }
+.sleazy-about-frame:hover .sleazy-about-return, .sleazy-about-frame:focus-visible .sleazy-about-return { opacity: 1; }
+.sleazy-about-close { position: fixed; top: 16px; right: 16px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--dim, #888); cursor: pointer; }
+.sleazy-about-close:hover, .sleazy-about-close:focus-visible { background: var(--s2); color: var(--fg, #fff); outline: 0; }
+@media (max-width: 900px) {
+  .sleazy-about-copy { width: auto; margin: 0 24px; padding-top: 12vh; }
+  .sleazy-about-frame { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sleazy-about-tags li { opacity: 1; animation: none; }
+  .sleazy-feature { opacity: 1; transform: none; transition: none; }
+}
+
+/* The screen-to-frame morph. */
+::view-transition-group(sleazy-screen) { animation-duration: 450ms; animation-timing-function: var(--ease-in-out); }
+::view-transition-old(sleazy-screen), ::view-transition-new(sleazy-screen) { height: 100%; object-fit: cover; object-position: top left; }
+
+/* Quick tooltip beside the rail: appears after a short pause, slides out a touch. */
+.sleazy-tip { position: absolute; top: 50%; left: calc(100% + 10px); display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 6px 0 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--glass-strong); backdrop-filter: blur(24px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); color: var(--fg, #fff); font-size: 13px; font-weight: 500; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-4px, -50%); transition: opacity 120ms, transform 160ms var(--ease-out); transition-delay: 0ms; }
+.sleazy-tip kbd { display: inline-flex; align-items: center; gap: 1px; height: 20px; padding: 0 5px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--s2); color: var(--dim, #888); font: inherit; font-size: 12px; }
+.sleazy-rail:focus-visible .sleazy-tip { opacity: 1; transform: translate(0, -50%); transition-delay: 120ms; }
+@media (hover: hover) and (pointer: fine) { .sleazy-rail:hover .sleazy-tip { opacity: 1; transform: translate(0, -50%); transition-delay: 120ms; } }
+/* Not while the sidebar is open (it would sit on top of it) or while dragging. */
+.sleazy-rail[aria-expanded="true"] .sleazy-tip { display: none; }
+@media (prefers-reduced-motion: reduce) { .sleazy-tip { transition: opacity 120ms; transform: translate(0, -50%); } }
+
+/* Tastes: a true carousel. The list panels scroll sideways and snap one taste at a time
+   (swipe or two-finger scroll); the switcher sits at the bottom of the sidebar. */
+.sleazy-taste-viewport { flex: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.sleazy-taste-viewport::-webkit-scrollbar { display: none; }
+.sleazy-taste-track { display: flex; }
+.sleazy-taste-track > .sleazy-libs { flex: 0 0 100%; min-width: 0; margin-top: 4px; scroll-snap-align: start; }
+.sleazy-taste-nav { display: flex; flex: none; align-items: center; justify-content: space-between; margin-top: auto; padding: 10px 8px; }
+.sleazy-taste-nav > button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--dim, #888); cursor: pointer; }
+.sleazy-taste-nav > button:hover, .sleazy-taste-nav > button:focus-visible { background: var(--s2); color: var(--fg, #fff); outline: 0; }
+.sleazy-taste-label { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sleazy-taste-name { display: inline-flex; align-items: center; gap: 7px; color: var(--fg, #fff); font-size: 13px; font-weight: 500; }
+.sleazy-taste-name svg { color: var(--dim, #888); }
+.sleazy-taste-avatar { border-radius: 50%; }
+.sleazy-taste-dots { display: flex; gap: 5px; }
+.sleazy-taste-dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
+.sleazy-taste-dots button[aria-current] { background: var(--fg, #fff); transform: scale(1.2); }
+.sleazy-taste-dots button:focus-visible { outline: 2px solid var(--subtle); outline-offset: 2px; }
+/* A library's role in its taste, beside its name. */
+.sleazy-role { flex: none; padding-right: 8px; color: var(--faint); font-size: 11px; }
+/* Locked presets can't be edited, so no drag cursor. */
+.sleazy-libs li:not([draggable="true"]) { cursor: default; }
+
+/* Entrances, from where they open: menus scale out of their trigger, the dialog stays centered.
+   CSS only (@starting-style). Reduced motion keeps the fade and drops the scale. */
+.sleazy-menu, .sleazy-order-menu, .sleazy-lib-menu { transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
+.sleazy-menu { transform-origin: bottom left; }
+.sleazy-order-menu, .sleazy-lib-menu { transform-origin: top right; }
+@starting-style { .sleazy-menu, .sleazy-order-menu, .sleazy-lib-menu { opacity: 0; transform: scale(0.95); } }
+.sleazy-dialog[open] { transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
+@starting-style { .sleazy-dialog[open] { opacity: 0; transform: scale(0.96); } }
+.sleazy-dialog[open]::backdrop { transition: opacity 250ms var(--ease-out); }
+@starting-style { .sleazy-dialog[open]::backdrop { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  @starting-style { .sleazy-menu, .sleazy-order-menu, .sleazy-lib-menu, .sleazy-dialog[open] { transform: none; } }
+}
+/* ⌘B toggles the sidebar instantly: keyboard shortcuts don't animate. */
+.sleazy-sidebar[data-instant], .sleazy-settings[data-instant] { transition: none; }
+
+.sleazy-copy-error { grid-column: 1 / -1; color: var(--warn-fg); }
+.sleazy-imported-preview { display: flex; align-items: center; justify-content: center; width: 320px; min-height: 180px; pointer-events: auto; }
+.sleazy-library-note { margin: 0; padding: 16px 32px 0 80px; color: var(--dim); font-size: 12px; }
+.sleazy-text-card small { display: block; margin-top: 8px; color: var(--dim); font-size: 11px; }
+
+/* The same mounted viewport becomes the About preview; no iframe reload. */
+.sleazy-page-screen { position: relative; width: 100%; height: 100dvh; overflow: hidden; transform: translate(0, 0); transform-origin: top left; background: var(--bg, #000); }
+.sleazy-page-scroll { height: 100%; overflow-y: auto; scrollbar-gutter: stable; }
+.sleazy-page-screen[data-about] { position: fixed; inset: 0 auto auto 0; z-index: 61; border-radius: 12px; pointer-events: none; }
+.sleazy-about-live-frame { z-index: 62; background: transparent; }
+::view-transition { pointer-events: none; }
+::view-transition-group(.sleazy-page-morph) { animation-duration: 450ms; animation-timing-function: var(--ease-in-out); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(sleazy-screen), ::view-transition-old(sleazy-screen), ::view-transition-new(sleazy-screen) { animation-duration: 1ms; }
+}
+
+.sleazy-gallery-preview { display: grid; place-items: center; width: 280px; min-height: 180px; pointer-events: auto; }
+.sleazy-gallery-preview[data-animated="false"] *, html[data-preview-animation="static"] .sleazy-fit * { animation-play-state: paused !important; }
+.sleazy-gallery-preview [data-sonner-toaster] { position: absolute !important; }
+
+.sleazy-menu { width: 236px; padding: 8px; background: color-mix(in srgb, var(--fg) 4%, var(--bg)); border-color: var(--line-strong); box-shadow: 0 8px 28px rgb(0 0 0 / 0.14), 0 2px 6px rgb(0 0 0 / 0.06); }
+.sleazy-setting-row { margin-top: 8px; }
+.sleazy-segments { display: flex; gap: 3px; padding: 3px; background: transparent; border-radius: 8px; }
+.sleazy-segments button[role="radio"] { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1; min-width: 0; height: 30px; border: 0; border-radius: 5px; background: transparent; color: var(--dim); font: inherit; cursor: pointer; }
+.sleazy-segments button[aria-checked="true"] { color: var(--fg); background: color-mix(in srgb, var(--fg) 10%, var(--bg)); box-shadow: none; }
+.sleazy-copy-options button[role="radio"] { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 8px; color: var(--dim); border-radius: 5px; cursor: pointer; }
+.sleazy-copy-options button[aria-checked="true"] { color: var(--fg); background: color-mix(in srgb, var(--fg) 10%, var(--bg)); }
+.sleazy-menu button[role="radio"]:focus-visible { outline: 2px solid var(--subtle); outline-offset: 1px; }
+.sleazy-taste-nav > .sleazy-kit-copy { display: flex; justify-content: center; gap: 9px; width: auto; flex: 1; min-width: 0; min-height: 36px; margin: 0 2px; padding: 0 6px; border-radius: 8px; }
+.sleazy-kit-copy > svg { flex: none; opacity: .65; }
+.sleazy-kit-copy:hover > svg, .sleazy-kit-copy:focus-visible > svg { opacity: 1; }
+.sleazy-kit-copy .sleazy-stream { font-size: 11px; }
+.sleazy-menu .sleazy-account-link { display: flex; align-items: center; justify-content: space-between; min-height: 38px; margin-bottom: 12px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--s2); color: var(--fg); font-size: 13px; font-weight: 500; text-decoration: none; transition: background 120ms ease; }
+.sleazy-menu .sleazy-account-link::after { content: "→"; font-size: 16px; opacity: .65; }
+.sleazy-menu .sleazy-account-link:hover { background: color-mix(in srgb, var(--fg) 9%, var(--bg)); text-decoration: none; }
+.sleazy-menu .sleazy-account-link:focus-visible { outline: 2px solid var(--subtle); outline-offset: 2px; }
+.sleazy-signin-panel { margin-top: 12px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--s2); }
+.sleazy-menu .sleazy-signin-panel .sleazy-account-link { margin: 0; border: 0; background: transparent; }
+.sleazy-signin-providers { display: flex; gap: 4px; padding: 0 3px 3px; }
+.sleazy-signin-providers button { display: flex; flex: 1; align-items: center; justify-content: center; gap: 7px; min-height: 31px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--fg); font: inherit; font-size: 12px; cursor: pointer; }
+.sleazy-signin-providers button:hover { background: color-mix(in srgb, var(--fg) 5%, var(--bg)); }
+.sleazy-signin-providers button:focus-visible { outline: 2px solid var(--subtle); outline-offset: 1px; }
+
+.sleazy-setting-inline { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 3px; }
+.sleazy-menu .sleazy-setting-inline > p { padding: 6px 0 6px 8px; white-space: nowrap; }
+.sleazy-setting-inline .sleazy-segments { flex: none; gap: 1px; padding: 2px; border: 1px solid color-mix(in srgb, var(--fg) 9%, var(--bg)); border-radius: 10px; }
+.sleazy-setting-inline .sleazy-segments button[role="radio"] { flex: none; width: 27px; height: 25px; border-radius: 7px; font-size: 12px; }
+
+/* Library context stays visible even when local search is empty. */
+.sleazy-library-sep { margin-bottom: 4px; }
+.sleazy-search-empty, .sleazy-search-status { grid-column: 1 / -1; margin: 0; padding: 8px 0 16px; color: var(--dim); font-size: 13px; }
+.sleazy-search-status { font-size: 12px; }
+.sleazy-search-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); font-size: 13px; text-decoration: none; }
+.sleazy-search-result:hover { background: var(--s2); border-color: var(--line-strong); }
+.sleazy-search-result:focus-visible { outline: 2px solid var(--subtle); outline-offset: 3px; }
+.sleazy-search-result-action { color: var(--dim); font-size: 11px; white-space: nowrap; }
+
+.sleazy-taste-name-window { flex: 1; min-width: 0; overflow: hidden; }
+.sleazy-taste-name-track { display: flex; width: 100%; will-change: transform; }
+.sleazy-taste-name-track > .sleazy-taste-name { flex: 0 0 100%; min-width: 0; justify-content: flex-start; text-align: left; }
+
+.sleazy-kit-copy { position: relative; }
+.sleazy-kit-info { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translate(-50%, 4px); display: flex; flex-direction: column; gap: 7px; width: 242px; padding: 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--s1); color: var(--dim); box-shadow: 0 6px 24px rgb(0 0 0 / .16); font-size: 12px; line-height: 1.5; text-align: left; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease, transform 140ms ease, visibility 140ms; z-index: 3; }
+.sleazy-kit-info::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
+.sleazy-kit-info strong { color: var(--fg); font-size: 13px; font-weight: 500; }
+.sleazy-kit-copy:hover .sleazy-kit-info:not([data-dismissed]), .sleazy-kit-copy:focus-visible .sleazy-kit-info:not([data-dismissed]) { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; transition-delay: 180ms; }
+.sleazy-kit-affiliations { display: flex; gap: 12px; align-items: center; margin-top: 3px; font-size: 11px; }
+.sleazy-kit-affiliations > span { display: inline-flex; gap: 4px; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .sleazy-kit-info { transition: none; } }
+
+.sleazy-item-library { display: block; margin-top: 2px; color: var(--dim); font-size: 10px; }
+.sleazy-all-link { margin-bottom: 6px; }
+.sleazy-all-link .sleazy-shortcut { font-size: 11px; color: var(--dim); padding: 0 5px; }
+.sleazy-hatch-preview { width: 280px; }
+
+/* A taste kit is the parent entity; its libraries form a quiet nested list. */
+.sleazy-group-parent { margin-top: 4px; padding: 8px 10px 8px 16px; gap: 3px; position: relative; z-index: 2; }
+.sleazy-group-parent > button { width: 22px; height: 28px; flex: none; }
+.sleazy-group-info-anchor { display: flex; align-items: center; flex: 1; min-width: 0; position: relative; }
+.sleazy-group-badge { display: flex; align-items: center; flex: 1; min-width: 0; height: 30px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--s2); text-decoration: none; }
+.sleazy-group-badge:focus-visible { outline: 2px solid var(--subtle); outline-offset: 2px; }
+.sleazy-group-copy { display: grid; place-items: center; flex: none; width: 25px; height: 28px; border: 0; border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; }
+.sleazy-group-copy:hover { background: var(--s2); color: var(--fg); }
+.sleazy-group-info-anchor .sleazy-kit-info { bottom: auto; top: calc(100% + 10px); left: auto; right: -22px; transform: translateY(-4px); }
+.sleazy-group-info-anchor .sleazy-kit-info::after { top: auto; bottom: 100%; }
+.sleazy-group-info-anchor .sleazy-kit-info:not([data-dismissed]) { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; transition-delay: 180ms; }
+.sleazy-kit-delete { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 4px; padding: 4px 0; background: transparent; border: 0; color: var(--dim); font: inherit; cursor: pointer; }
+.sleazy-kit-delete:hover { color: var(--fg); }
+.sleazy-kit-delete:disabled { opacity: .4; cursor: default; }
+.sleazy-kit-undo { margin: 0 16px 8px; font-size: 12px; color: var(--dim); }
+.sleazy-kit-undo button { margin-left: 8px; color: var(--fg); cursor: pointer; text-decoration: underline; }
+.sleazy-taste-track > .sleazy-libs { position: relative; padding-left: 20px; box-sizing: border-box; }
+.sleazy-taste-track > .sleazy-libs::before { content: ""; position: absolute; top: 0; bottom: 12px; left: 24px; width: 1px; background: var(--line-strong); opacity: .6; }
+.sleazy-taste-track > .sleazy-libs > li { padding-left: 16px; }
+.sleazy-group-badge { border-color: transparent; background: transparent; padding-inline: 2px; }
+.sleazy-taste-track > .sleazy-libs { padding-left: 8px; }
+.sleazy-taste-track > .sleazy-libs::before { left: 13px; }
+.sleazy-kit-delete { padding: 5px 8px; border-radius: 5px; color: #ef4444; background: rgb(239 68 68 / .09); }
+.sleazy-kit-delete:hover { color: #dc2626; background: rgb(239 68 68 / .16); }
+/* Anchor the popup to the full row so narrower names/arrows cannot push it under the rail. */
+.sleazy-group-info-anchor { position: static; }
+.sleazy-group-info-anchor .sleazy-kit-info { left: 8px; right: 8px; width: auto; max-width: none; box-sizing: border-box; top: calc(100% + 4px); z-index: 10; }
+
+/* Keep parent and children on the same 40px rhythm. */
+.sleazy-group-parent { height: 40px; box-sizing: border-box; padding-block: 0; }
+.sleazy-taste-track > .sleazy-libs { margin-top: 0; }
+.sleazy-taste-track > .sleazy-libs > .sleazy-lib-add { padding-left: 0; }
+.sleazy-lib-new { padding-left: 16px; }
+.sleazy-group-parent:hover, .sleazy-group-parent:focus-within { background: var(--s2); }
+.sleazy-group-parent[data-selected] .sleazy-taste-name { color: var(--fg); font-weight: 600; }
+.sleazy-libs li[data-selected] > a { color: var(--fg); font-weight: 600; }
+.sleazy-libs li[data-selected] > .sleazy-key, .sleazy-group-parent[data-selected] > .sleazy-key { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 25%, transparent); }
+
+
+/* Dots show library membership and selection without a tree rule. */
+.sleazy-taste-track > .sleazy-libs::before { display: none; }
+.sleazy-taste-track > .sleazy-libs > li:not(.sleazy-lib-add)::before { content: none; position: absolute; left: 3px; width: 4px; height: 4px; box-sizing: border-box; border: 1px solid var(--fg); border-radius: 50%; }
+.sleazy-taste-track > .sleazy-libs > li[data-selected]::before { content: ""; background: var(--fg); border-color: var(--fg); opacity: 1; }
+
+.sleazy-group-more { display: grid; place-items: center; flex: none; width: 24px; height: 28px; border: 0; border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; }
+.sleazy-group-more:hover, .sleazy-group-more[aria-expanded="true"] { color: var(--fg); background: var(--s2); }
+.sleazy-group-info-anchor .sleazy-kit-info:not([data-dismissed]) { transition-delay: 0ms; }
+
+/* Compact labels share the row anchor so the last arrow cannot overflow the sidebar. */
+.sleazy-group-parent [data-hint]::after { content: attr(data-hint); position: absolute; right: 8px; bottom: calc(100% + 4px); z-index: 11; padding: 4px 7px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--s1); color: var(--fg); box-shadow: 0 2px 8px rgb(0 0 0 / .12); font-size: 11px; font-weight: 400; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 100ms ease, visibility 100ms; }
+.sleazy-group-parent [data-hint]:focus-visible::after { opacity: 1; visibility: visible; transition-delay: 200ms; }
+@media (hover: hover) { .sleazy-group-parent [data-hint]:hover::after { opacity: 1; visibility: visible; transition-delay: 200ms; } }
+.sleazy-group-parent [data-hint][aria-expanded="true"]::after { opacity: 0; visibility: hidden; }
+
+.sleazy-about-entry { margin-top: 24px; }
+.sleazy-about-entry p { margin: 0 0 12px; color: var(--dim); font-size: 13px; }
+.sleazy-about-entry button { display: inline-flex; align-items: center; gap: 16px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--fg); color: var(--bg); font: inherit; font-size: 13px; cursor: pointer; }
+.sleazy-about-entry button:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+html[data-about-reveal]::view-transition-old(root), html[data-about-reveal]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-about-reveal]::view-transition-new(root) { animation: sleazy-about-theme-reveal 500ms var(--ease-out) both; }
+@keyframes sleazy-about-theme-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { html[data-about-reveal]::view-transition-new(root) { animation: none; } }
+
+/* The entry action and the preview point to the same destination. */
+.sleazy-about:has(.sleazy-about-entry button:is(:hover, :focus-visible)) .sleazy-about-frame {
+  transform: translateY(-50%) scale(1.035);
+  border-color: var(--subtle);
+  box-shadow: 0 40px 100px rgb(0 0 0 / .25);
+}
+.sleazy-about[data-opening] .sleazy-about-frame { z-index: 10; pointer-events: none; transition: none; }
+.sleazy-about[data-opening] .sleazy-about-return { opacity: 0; transition: none; }
+.sleazy-about[data-opening] .sleazy-about-copy,
+.sleazy-about[data-opening] .sleazy-about-close { opacity: 0; transition: opacity 160ms ease; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .sleazy-about:has(.sleazy-about-entry button:is(:hover, :focus-visible)) .sleazy-about-frame { transform: translateY(-50%); }
+}
+
+/* Feature badges sit with the product preview on desktop. */
+@media (min-width: 901px) {
+  .sleazy-about-tags { position: fixed; right: clamp(32px, 6vw, 96px); top: calc(50% - var(--about-preview-half-height) - 20px); width: min(640px, 42vw); justify-content: center; transform: translateY(-100%); }
+}
+
+/* Repository links are separate from gallery navigation. */
+.sleazy-libs a.sleazy-lib-source { flex: 0 0 24px; width: 24px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--dim); border-radius: 5px; }
+.sleazy-libs a.sleazy-lib-source:hover, .sleazy-libs a.sleazy-lib-source:focus-visible { color: var(--fg); background: var(--s3); }
+.sleazy-libs a.sleazy-lib-source:focus-visible { outline: 1px solid var(--subtle); outline-offset: 1px; }

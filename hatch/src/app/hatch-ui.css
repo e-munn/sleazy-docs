@@ -1,0 +1,54 @@
+/* shadcn + hatch. One rule throughout: solid is committed (on, checked, filled, done);
+   hatched is in between (depth, partial, remaining, inactive, loading, empty).
+   Components carry a pattern class; these rules decide where its hatch shows. Patterns expose --hatch-bg. */
+
+/* Two strengths: the default #888 for depth, swatches and partial states; faint for what recedes. */
+:is([data-slot="progress-track"], [data-slot="slider-track"], [data-slot="switch"], [data-slot="input"], [data-slot="skeleton"]) {
+  --hatch-color: #5c5c5c;
+}
+
+/* Small parts get a denser hatch (6px instead of the 12px floor) so a few lines fit. */
+:is([data-slot="switch"], [data-slot="checkbox"], [data-slot="progress-track"], [data-slot="slider-track"], .hatch-swatch, .hatch-depth) {
+  --hatch-min: 6px;
+  --hatch-scale: 0.5;
+}
+
+/* Depth: the face sits up and left; the hatched edge right and below is its depth, like shading in a drawing.
+   Set --depth to change it (5px by default). */
+[class].hatch-depth {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 var(--depth, 5px) var(--depth, 5px) 0;
+  background: linear-gradient(var(--background), var(--background)) padding-box, var(--hatch-bg) border-box;
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--foreground) 70%, transparent);
+}
+/* No press movement: the face stays put. */
+[data-slot="button"].hatch-depth:active { translate: none; }
+
+/* Swatch: a legend chip. The badge stays clear; the hatch sits in a small square before the label. */
+[class].hatch-swatch { background: none; gap: 6px; padding-left: 4px; }
+.hatch-swatch::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 1px solid color-mix(in oklch, var(--foreground) 60%, transparent);
+  border-radius: 2px;
+  background: var(--hatch-bg);
+}
+
+/* Progress and slider: the remaining part is hatched; the done part is solid. */
+[data-slot="progress-indicator"] { border-right: 1px solid var(--background); }
+
+/* Switch: hatched while off, solid when on. */
+[data-slot="switch"][data-unchecked] { border-color: var(--border); }
+[data-slot="switch"][data-checked] { background: var(--primary); }
+
+/* Checkbox: empty when off, solid when checked, hatched only when partly checked. */
+[data-slot="checkbox"]:not([data-indeterminate]) { background-image: none; }
+[data-slot="checkbox"][data-checked] { background: var(--primary); }
+[data-slot="checkbox"][data-indeterminate] { border-color: var(--foreground); }
+[data-slot="checkbox"][data-indeterminate] [data-slot="checkbox-indicator"] { display: none; }
+
+/* Input: hatched only when read-only or disabled. */
+[data-slot="input"]:not([readonly]):not(:disabled) { background-image: none; }
+

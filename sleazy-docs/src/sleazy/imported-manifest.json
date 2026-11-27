@@ -1,0 +1,458 @@
+[
+  {
+    "library": "magicui",
+    "host": "magicui.design",
+    "name": "marquee",
+    "title": "Marquee",
+    "url": "https://magicui.design/r/marquee.json",
+    "files": [
+      "src/components/imported/magicui/marquee/marquee.tsx",
+      "src/components/imported/magicui/marquee/animation.css"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "css": {
+      "@keyframes marquee": {
+        "from": {
+          "transform": "translateX(0)"
+        },
+        "to": {
+          "transform": "translateX(calc(-100% - var(--gap)))"
+        }
+      },
+      "@keyframes marquee-vertical": {
+        "from": {
+          "transform": "translateY(0)"
+        },
+        "to": {
+          "transform": "translateY(calc(-100% - var(--gap)))"
+        }
+      }
+    },
+    "cssVars": {
+      "theme": {
+        "animate-marquee": "marquee var(--duration) infinite linear",
+        "animate-marquee-vertical": "marquee-vertical var(--duration) linear infinite"
+      }
+    },
+    "demo": "src/components/imported/magicui/marquee/demo.tsx"
+  },
+  {
+    "library": "magicui",
+    "host": "magicui.design",
+    "name": "border-beam",
+    "title": "Border Beam",
+    "url": "https://magicui.design/r/border-beam.json",
+    "files": [
+      "src/components/imported/magicui/border-beam/border-beam.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/magicui/border-beam/demo.tsx"
+  },
+  {
+    "library": "magicui",
+    "host": "magicui.design",
+    "name": "shine-border",
+    "title": "Shine Border",
+    "url": "https://magicui.design/r/shine-border.json",
+    "files": [
+      "src/components/imported/magicui/shine-border/shine-border.tsx",
+      "src/components/imported/magicui/shine-border/animation.css"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "css": {
+      "@keyframes shine": {
+        "0%": {
+          "background-position": "0% 0%"
+        },
+        "50%": {
+          "background-position": "100% 100%"
+        },
+        "to": {
+          "background-position": "0% 0%"
+        }
+      }
+    },
+    "cssVars": {
+      "theme": {
+        "animate-shine": "shine var(--duration) infinite linear"
+      }
+    },
+    "demo": "src/components/imported/magicui/shine-border/demo.tsx"
+  },
+  {
+    "library": "magicui",
+    "host": "magicui.design",
+    "name": "number-ticker",
+    "title": "Number Ticker",
+    "url": "https://magicui.design/r/number-ticker.json",
+    "files": [
+      "src/components/imported/magicui/number-ticker/number-ticker.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/magicui/number-ticker/demo.tsx"
+  },
+  {
+    "library": "magicui",
+    "host": "magicui.design",
+    "name": "word-rotate",
+    "title": "Word Rotate",
+    "url": "https://magicui.design/r/word-rotate.json",
+    "files": [
+      "src/components/imported/magicui/word-rotate/word-rotate.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/magicui/word-rotate/demo.tsx"
+  },
+  {
+    "library": "magicui",
+    "host": "magicui.design",
+    "name": "blur-fade",
+    "title": "Blur Fade",
+    "url": "https://magicui.design/r/blur-fade.json",
+    "files": [
+      "src/components/imported/magicui/blur-fade/blur-fade.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/magicui/blur-fade/demo.tsx"
+  },
+  {
+    "library": "magicui",
+    "host": "magicui.design",
+    "name": "dot-pattern",
+    "title": "Dot Pattern",
+    "url": "https://magicui.design/r/dot-pattern.json",
+    "files": [
+      "src/components/imported/magicui/dot-pattern/dot-pattern.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/magicui/dot-pattern/demo.tsx"
+  },
+  {
+    "library": "magicui",
+    "host": "magicui.design",
+    "name": "shimmer-button",
+    "title": "Shimmer Button",
+    "url": "https://magicui.design/r/shimmer-button.json",
+    "files": [
+      "src/components/imported/magicui/shimmer-button/shimmer-button.tsx",
+      "src/components/imported/magicui/shimmer-button/animation.css"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "css": {
+      "@keyframes shimmer-slide": {
+        "to": {
+          "transform": "translate(calc(100cqw - 100%), 0)"
+        }
+      },
+      "@keyframes spin-around": {
+        "0%": {
+          "transform": "translateZ(0) rotate(0)"
+        },
+        "15%, 35%": {
+          "transform": "translateZ(0) rotate(90deg)"
+        },
+        "65%, 85%": {
+          "transform": "translateZ(0) rotate(270deg)"
+        },
+        "100%": {
+          "transform": "translateZ(0) rotate(360deg)"
+        }
+      }
+    },
+    "cssVars": {
+      "theme": {
+        "animate-shimmer-slide": "shimmer-slide var(--speed) ease-in-out infinite alternate",
+        "animate-spin-around": "spin-around calc(var(--speed) * 2) infinite linear"
+      }
+    },
+    "demo": "src/components/imported/magicui/shimmer-button/demo.tsx"
+  },
+  {
+    "library": "aceternity",
+    "host": "ui.aceternity.com",
+    "name": "background-beams",
+    "title": "Background Beams",
+    "url": "https://ui.aceternity.com/registry/background-beams.json",
+    "files": [
+      "src/components/imported/aceternity/background-beams/background-beams.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/aceternity/background-beams/demo.tsx"
+  },
+  {
+    "library": "aceternity",
+    "host": "ui.aceternity.com",
+    "name": "background-gradient",
+    "title": "Background Gradient",
+    "url": "https://ui.aceternity.com/registry/background-gradient.json",
+    "files": [
+      "src/components/imported/aceternity/background-gradient/background-gradient.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/aceternity/background-gradient/demo.tsx"
+  },
+  {
+    "library": "aceternity",
+    "host": "ui.aceternity.com",
+    "name": "text-generate-effect",
+    "title": "Text Generate Effect",
+    "url": "https://ui.aceternity.com/registry/text-generate-effect.json",
+    "files": [
+      "src/components/imported/aceternity/text-generate-effect/text-generate-effect.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/aceternity/text-generate-effect/demo.tsx"
+  },
+  {
+    "library": "aceternity",
+    "host": "ui.aceternity.com",
+    "name": "typewriter-effect",
+    "title": "Typewriter Effect",
+    "url": "https://ui.aceternity.com/registry/typewriter-effect.json",
+    "files": [
+      "src/components/imported/aceternity/typewriter-effect/typewriter-effect.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/aceternity/typewriter-effect/demo.tsx"
+  },
+  {
+    "library": "aceternity",
+    "host": "ui.aceternity.com",
+    "name": "wobble-card",
+    "title": "Wobble Card",
+    "url": "https://ui.aceternity.com/registry/wobble-card.json",
+    "files": [
+      "src/components/imported/aceternity/wobble-card/wobble-card.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/aceternity/wobble-card/demo.tsx"
+  },
+  {
+    "library": "aceternity",
+    "host": "ui.aceternity.com",
+    "name": "hover-border-gradient",
+    "title": "Hover Border Gradient",
+    "url": "https://ui.aceternity.com/registry/hover-border-gradient.json",
+    "files": [
+      "src/components/imported/aceternity/hover-border-gradient/hover-border-gradient.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/aceternity/hover-border-gradient/demo.tsx"
+  },
+  {
+    "library": "aceternity",
+    "host": "ui.aceternity.com",
+    "name": "moving-border",
+    "title": "Moving Border",
+    "url": "https://ui.aceternity.com/registry/moving-border.json",
+    "files": [
+      "src/components/imported/aceternity/moving-border/moving-border.tsx"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/aceternity/moving-border/demo.tsx"
+  },
+  {
+    "library": "aceternity",
+    "host": "ui.aceternity.com",
+    "name": "bento-grid",
+    "title": "Bento Grid",
+    "url": "https://ui.aceternity.com/registry/bento-grid.json",
+    "files": [
+      "src/components/imported/aceternity/bento-grid/bento-grid.tsx"
+    ],
+    "dependencies": [
+      "@tabler/icons-react"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/aceternity/bento-grid/demo.tsx"
+  },
+  {
+    "library": "reactbits",
+    "host": "reactbits.dev",
+    "name": "BlurText-TS-TW",
+    "title": "BlurText",
+    "url": "https://reactbits.dev/r/BlurText-TS-TW.json",
+    "files": [
+      "src/components/imported/reactbits/BlurText-TS-TW/BlurText.tsx"
+    ],
+    "dependencies": [
+      "motion@^12.23.12"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/reactbits/BlurText-TS-TW/demo.tsx"
+  },
+  {
+    "library": "reactbits",
+    "host": "reactbits.dev",
+    "name": "ShinyText-TS-TW",
+    "title": "ShinyText",
+    "url": "https://reactbits.dev/r/ShinyText-TS-TW.json",
+    "files": [
+      "src/components/imported/reactbits/ShinyText-TS-TW/ShinyText.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/reactbits/ShinyText-TS-TW/demo.tsx"
+  },
+  {
+    "library": "reactbits",
+    "host": "reactbits.dev",
+    "name": "GradientText-TS-TW",
+    "title": "GradientText",
+    "url": "https://reactbits.dev/r/GradientText-TS-TW.json",
+    "files": [
+      "src/components/imported/reactbits/GradientText-TS-TW/GradientText.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/reactbits/GradientText-TS-TW/demo.tsx"
+  },
+  {
+    "library": "reactbits",
+    "host": "reactbits.dev",
+    "name": "CountUp-TS-TW",
+    "title": "CountUp",
+    "url": "https://reactbits.dev/r/CountUp-TS-TW.json",
+    "files": [
+      "src/components/imported/reactbits/CountUp-TS-TW/CountUp.tsx"
+    ],
+    "dependencies": [
+      "motion@^12.23.12"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/reactbits/CountUp-TS-TW/demo.tsx"
+  },
+  {
+    "library": "reactbits",
+    "host": "reactbits.dev",
+    "name": "FadeContent-TS-TW",
+    "title": "FadeContent",
+    "url": "https://reactbits.dev/r/FadeContent-TS-TW.json",
+    "files": [
+      "src/components/imported/reactbits/FadeContent-TS-TW/FadeContent.tsx"
+    ],
+    "dependencies": [
+      "gsap@^3.13.0"
+    ],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/reactbits/FadeContent-TS-TW/demo.tsx"
+  },
+  {
+    "library": "reactbits",
+    "host": "reactbits.dev",
+    "name": "ClickSpark-TS-TW",
+    "title": "ClickSpark",
+    "url": "https://reactbits.dev/r/ClickSpark-TS-TW.json",
+    "files": [
+      "src/components/imported/reactbits/ClickSpark-TS-TW/ClickSpark.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/reactbits/ClickSpark-TS-TW/demo.tsx"
+  },
+  {
+    "library": "reactbits",
+    "host": "reactbits.dev",
+    "name": "StarBorder-TS-TW",
+    "title": "StarBorder",
+    "url": "https://reactbits.dev/r/StarBorder-TS-TW.json",
+    "files": [
+      "src/components/imported/reactbits/StarBorder-TS-TW/StarBorder.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/reactbits/StarBorder-TS-TW/demo.tsx"
+  },
+  {
+    "library": "reactbits",
+    "host": "reactbits.dev",
+    "name": "TiltedCard-TS-TW",
+    "title": "TiltedCard",
+    "url": "https://reactbits.dev/r/TiltedCard-TS-TW.json",
+    "files": [
+      "src/components/imported/reactbits/TiltedCard-TS-TW/TiltedCard.tsx"
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "css": {},
+    "cssVars": {},
+    "demo": "src/components/imported/reactbits/TiltedCard-TS-TW/demo.tsx"
+  }
+]

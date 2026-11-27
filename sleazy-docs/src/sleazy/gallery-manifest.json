@@ -1,0 +1,846 @@
+[
+  {
+    "id": "baseui/switch",
+    "name": "switch",
+    "host": "base-ui.com",
+    "library": "baseui",
+    "license": "MIT",
+    "sourceUrl": "https://base-ui.com/react/components/switch",
+    "files": [
+      "src/components/gallery/baseui/switch.tsx"
+    ],
+    "demo": "src/components/gallery/baseui/switch.tsx",
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "usage": "Render Demo. Uses the real Base UI primitive; retain Tailwind styles."
+  },
+  {
+    "id": "baseui/checkbox",
+    "name": "checkbox",
+    "host": "base-ui.com",
+    "library": "baseui",
+    "license": "MIT",
+    "sourceUrl": "https://base-ui.com/react/components/checkbox",
+    "files": [
+      "src/components/gallery/baseui/checkbox.tsx"
+    ],
+    "demo": "src/components/gallery/baseui/checkbox.tsx",
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "usage": "Render Demo. Uses the real Base UI primitive; retain Tailwind styles."
+  },
+  {
+    "id": "baseui/toggle",
+    "name": "toggle",
+    "host": "base-ui.com",
+    "library": "baseui",
+    "license": "MIT",
+    "sourceUrl": "https://base-ui.com/react/components/toggle",
+    "files": [
+      "src/components/gallery/baseui/toggle.tsx"
+    ],
+    "demo": "src/components/gallery/baseui/toggle.tsx",
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "usage": "Render Demo. Uses the real Base UI primitive; retain Tailwind styles."
+  },
+  {
+    "id": "baseui/progress",
+    "name": "progress",
+    "host": "base-ui.com",
+    "library": "baseui",
+    "license": "MIT",
+    "sourceUrl": "https://base-ui.com/react/components/progress",
+    "files": [
+      "src/components/gallery/baseui/progress.tsx"
+    ],
+    "demo": "src/components/gallery/baseui/progress.tsx",
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "usage": "Render Demo. Uses the real Base UI primitive; retain Tailwind styles."
+  },
+  {
+    "id": "baseui/slider",
+    "name": "slider",
+    "host": "base-ui.com",
+    "library": "baseui",
+    "license": "MIT",
+    "sourceUrl": "https://base-ui.com/react/components/slider",
+    "files": [
+      "src/components/gallery/baseui/slider.tsx"
+    ],
+    "demo": "src/components/gallery/baseui/slider.tsx",
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "usage": "Render Demo. Uses the real Base UI primitive; retain Tailwind styles."
+  },
+  {
+    "id": "baseui/accordion",
+    "name": "accordion",
+    "host": "base-ui.com",
+    "library": "baseui",
+    "license": "MIT",
+    "sourceUrl": "https://base-ui.com/react/components/accordion",
+    "files": [
+      "src/components/gallery/baseui/accordion.tsx"
+    ],
+    "demo": "src/components/gallery/baseui/accordion.tsx",
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "usage": "Render Demo. Uses the real Base UI primitive; retain Tailwind styles."
+  },
+  {
+    "id": "sonner/success",
+    "name": "success",
+    "host": "sonner.emilkowal.ski",
+    "library": "sonner",
+    "license": "MIT",
+    "sourceUrl": "https://sonner.emilkowal.ski/",
+    "files": [
+      "src/components/gallery/sonner/success.tsx"
+    ],
+    "demo": "src/components/gallery/sonner/success.tsx",
+    "dependencies": [
+      "sonner"
+    ],
+    "usage": "Render Demo to show a success toast. Mount a Toaster once in your app. Keep toast IDs scoped."
+  },
+  {
+    "id": "sonner/error",
+    "name": "error",
+    "host": "sonner.emilkowal.ski",
+    "library": "sonner",
+    "license": "MIT",
+    "sourceUrl": "https://sonner.emilkowal.ski/",
+    "files": [
+      "src/components/gallery/sonner/error.tsx"
+    ],
+    "demo": "src/components/gallery/sonner/error.tsx",
+    "dependencies": [
+      "sonner"
+    ],
+    "usage": "Render Demo to show a error toast. Mount a Toaster once in your app. Keep toast IDs scoped."
+  },
+  {
+    "id": "sonner/info",
+    "name": "info",
+    "host": "sonner.emilkowal.ski",
+    "library": "sonner",
+    "license": "MIT",
+    "sourceUrl": "https://sonner.emilkowal.ski/",
+    "files": [
+      "src/components/gallery/sonner/info.tsx"
+    ],
+    "demo": "src/components/gallery/sonner/info.tsx",
+    "dependencies": [
+      "sonner"
+    ],
+    "usage": "Render Demo to show a info toast. Mount a Toaster once in your app. Keep toast IDs scoped."
+  },
+  {
+    "id": "sonner/warning",
+    "name": "warning",
+    "host": "sonner.emilkowal.ski",
+    "library": "sonner",
+    "license": "MIT",
+    "sourceUrl": "https://sonner.emilkowal.ski/",
+    "files": [
+      "src/components/gallery/sonner/warning.tsx"
+    ],
+    "demo": "src/components/gallery/sonner/warning.tsx",
+    "dependencies": [
+      "sonner"
+    ],
+    "usage": "Render Demo to show a warning toast. Mount a Toaster once in your app. Keep toast IDs scoped."
+  },
+  {
+    "id": "sonner/loading",
+    "name": "loading",
+    "host": "sonner.emilkowal.ski",
+    "library": "sonner",
+    "license": "MIT",
+    "sourceUrl": "https://sonner.emilkowal.ski/",
+    "files": [
+      "src/components/gallery/sonner/loading.tsx"
+    ],
+    "demo": "src/components/gallery/sonner/loading.tsx",
+    "dependencies": [
+      "sonner"
+    ],
+    "usage": "Render Demo to show a loading toast. Mount a Toaster once in your app. Keep toast IDs scoped."
+  },
+  {
+    "id": "vaul/bottom-drawer",
+    "name": "bottom-drawer",
+    "host": "vaul.emilkowal.ski",
+    "library": "vaul",
+    "license": "MIT",
+    "sourceUrl": "https://vaul.emilkowal.ski/",
+    "files": [
+      "src/components/gallery/vaul/bottom-drawer.tsx"
+    ],
+    "demo": "src/components/gallery/vaul/bottom-drawer.tsx",
+    "dependencies": [
+      "vaul"
+    ],
+    "usage": "Render Demo. The drawer is interactive: open, drag, dismiss, and use Escape."
+  },
+  {
+    "id": "vaul/side-drawer",
+    "name": "side-drawer",
+    "host": "vaul.emilkowal.ski",
+    "library": "vaul",
+    "license": "MIT",
+    "sourceUrl": "https://vaul.emilkowal.ski/",
+    "files": [
+      "src/components/gallery/vaul/side-drawer.tsx"
+    ],
+    "demo": "src/components/gallery/vaul/side-drawer.tsx",
+    "dependencies": [
+      "vaul"
+    ],
+    "usage": "Render Demo. The drawer is interactive: open, drag, dismiss, and use Escape."
+  },
+  {
+    "id": "vaul/left-drawer",
+    "name": "left-drawer",
+    "host": "vaul.emilkowal.ski",
+    "library": "vaul",
+    "license": "MIT",
+    "sourceUrl": "https://vaul.emilkowal.ski/",
+    "files": [
+      "src/components/gallery/vaul/left-drawer.tsx"
+    ],
+    "demo": "src/components/gallery/vaul/left-drawer.tsx",
+    "dependencies": [
+      "vaul"
+    ],
+    "usage": "Render Demo. The drawer is interactive: open, drag, dismiss, and use Escape."
+  },
+  {
+    "id": "cmdk/command-menu",
+    "name": "command-menu",
+    "host": "cmdk.paco.me",
+    "library": "cmdk",
+    "license": "MIT",
+    "sourceUrl": "https://cmdk.paco.me/",
+    "files": [
+      "src/components/gallery/cmdk/command-menu.tsx"
+    ],
+    "demo": "src/components/gallery/cmdk/command-menu.tsx",
+    "dependencies": [
+      "cmdk"
+    ],
+    "usage": "Render Demo. Type to filter and use arrow keys to select commands."
+  },
+  {
+    "id": "cmdk/navigation",
+    "name": "navigation",
+    "host": "cmdk.paco.me",
+    "library": "cmdk",
+    "license": "MIT",
+    "sourceUrl": "https://cmdk.paco.me/",
+    "files": [
+      "src/components/gallery/cmdk/navigation.tsx"
+    ],
+    "demo": "src/components/gallery/cmdk/navigation.tsx",
+    "dependencies": [
+      "cmdk"
+    ],
+    "usage": "Render Demo. Type to filter and use arrow keys to select commands."
+  },
+  {
+    "id": "cmdk/actions",
+    "name": "actions",
+    "host": "cmdk.paco.me",
+    "library": "cmdk",
+    "license": "MIT",
+    "sourceUrl": "https://cmdk.paco.me/",
+    "files": [
+      "src/components/gallery/cmdk/actions.tsx"
+    ],
+    "demo": "src/components/gallery/cmdk/actions.tsx",
+    "dependencies": [
+      "cmdk"
+    ],
+    "usage": "Render Demo. Type to filter and use arrow keys to select commands."
+  },
+  {
+    "id": "motion/spring",
+    "name": "spring",
+    "host": "motion.dev",
+    "library": "motion",
+    "license": "MIT",
+    "sourceUrl": "https://motion.dev/docs/react-animation",
+    "files": [
+      "src/components/gallery/motion/spring.tsx"
+    ],
+    "demo": "src/components/gallery/motion/spring.tsx",
+    "dependencies": [
+      "motion"
+    ],
+    "usage": "Render Demo inside MotionConfig reducedMotion=\"user\". Preserve animation parameters."
+  },
+  {
+    "id": "motion/stagger",
+    "name": "stagger",
+    "host": "motion.dev",
+    "library": "motion",
+    "license": "MIT",
+    "sourceUrl": "https://motion.dev/docs/react-animation",
+    "files": [
+      "src/components/gallery/motion/stagger.tsx"
+    ],
+    "demo": "src/components/gallery/motion/stagger.tsx",
+    "dependencies": [
+      "motion"
+    ],
+    "usage": "Render Demo inside MotionConfig reducedMotion=\"user\". Preserve animation parameters."
+  },
+  {
+    "id": "motion/hover",
+    "name": "hover",
+    "host": "motion.dev",
+    "library": "motion",
+    "license": "MIT",
+    "sourceUrl": "https://motion.dev/docs/react-animation",
+    "files": [
+      "src/components/gallery/motion/hover.tsx"
+    ],
+    "demo": "src/components/gallery/motion/hover.tsx",
+    "dependencies": [
+      "motion"
+    ],
+    "usage": "Render Demo inside MotionConfig reducedMotion=\"user\". Preserve animation parameters."
+  },
+  {
+    "id": "motion/drag",
+    "name": "drag",
+    "host": "motion.dev",
+    "library": "motion",
+    "license": "MIT",
+    "sourceUrl": "https://motion.dev/docs/react-animation",
+    "files": [
+      "src/components/gallery/motion/drag.tsx"
+    ],
+    "demo": "src/components/gallery/motion/drag.tsx",
+    "dependencies": [
+      "motion"
+    ],
+    "usage": "Render Demo inside MotionConfig reducedMotion=\"user\". Preserve animation parameters."
+  },
+  {
+    "id": "motion/layout",
+    "name": "layout",
+    "host": "motion.dev",
+    "library": "motion",
+    "license": "MIT",
+    "sourceUrl": "https://motion.dev/docs/react-animation",
+    "files": [
+      "src/components/gallery/motion/layout.tsx"
+    ],
+    "demo": "src/components/gallery/motion/layout.tsx",
+    "dependencies": [
+      "motion"
+    ],
+    "usage": "Render Demo inside MotionConfig reducedMotion=\"user\". Preserve animation parameters."
+  },
+  {
+    "id": "motion/exit",
+    "name": "exit",
+    "host": "motion.dev",
+    "library": "motion",
+    "license": "MIT",
+    "sourceUrl": "https://motion.dev/docs/react-animation",
+    "files": [
+      "src/components/gallery/motion/exit.tsx"
+    ],
+    "demo": "src/components/gallery/motion/exit.tsx",
+    "dependencies": [
+      "motion"
+    ],
+    "usage": "Render Demo inside MotionConfig reducedMotion=\"user\". Preserve animation parameters."
+  },
+  {
+    "id": "circle-loaders/latitude",
+    "name": "latitude",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#latitude",
+    "files": [
+      "src/components/gallery/circle-loaders/latitude.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/latitude.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/scanline",
+    "name": "scanline",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#scanline",
+    "files": [
+      "src/components/gallery/circle-loaders/scanline.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/scanline.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/waveform",
+    "name": "waveform",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#waveform",
+    "files": [
+      "src/components/gallery/circle-loaders/waveform.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/waveform.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/aperture",
+    "name": "aperture",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#aperture",
+    "files": [
+      "src/components/gallery/circle-loaders/aperture.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/aperture.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/meridian",
+    "name": "meridian",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#meridian",
+    "files": [
+      "src/components/gallery/circle-loaders/meridian.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/meridian.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/halftone",
+    "name": "halftone",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#halftone",
+    "files": [
+      "src/components/gallery/circle-loaders/halftone.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/halftone.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/corona",
+    "name": "corona",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#corona",
+    "files": [
+      "src/components/gallery/circle-loaders/corona.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/corona.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/moire",
+    "name": "moire",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#moire",
+    "files": [
+      "src/components/gallery/circle-loaders/moire.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/moire.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/lissajous",
+    "name": "lissajous",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#lissajous",
+    "files": [
+      "src/components/gallery/circle-loaders/lissajous.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/lissajous.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/orbit",
+    "name": "orbit",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#orbit",
+    "files": [
+      "src/components/gallery/circle-loaders/orbit.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/orbit.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/iris",
+    "name": "iris",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#iris",
+    "files": [
+      "src/components/gallery/circle-loaders/iris.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/iris.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/cascade",
+    "name": "cascade",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#cascade",
+    "files": [
+      "src/components/gallery/circle-loaders/cascade.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/cascade.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/radar",
+    "name": "radar",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#radar",
+    "files": [
+      "src/components/gallery/circle-loaders/radar.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/radar.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/gyroscope",
+    "name": "gyroscope",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#gyroscope",
+    "files": [
+      "src/components/gallery/circle-loaders/gyroscope.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/gyroscope.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/tide",
+    "name": "tide",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#tide",
+    "files": [
+      "src/components/gallery/circle-loaders/tide.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/tide.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/gooey",
+    "name": "gooey",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#gooey",
+    "files": [
+      "src/components/gallery/circle-loaders/gooey.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/gooey.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/rotor",
+    "name": "rotor",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#rotor",
+    "files": [
+      "src/components/gallery/circle-loaders/rotor.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/rotor.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/tunnel",
+    "name": "tunnel",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#tunnel",
+    "files": [
+      "src/components/gallery/circle-loaders/tunnel.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/tunnel.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/cardioid",
+    "name": "cardioid",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#cardioid",
+    "files": [
+      "src/components/gallery/circle-loaders/cardioid.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/cardioid.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/constellation",
+    "name": "constellation",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#constellation",
+    "files": [
+      "src/components/gallery/circle-loaders/constellation.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/constellation.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/volute",
+    "name": "volute",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#volute",
+    "files": [
+      "src/components/gallery/circle-loaders/volute.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/volute.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/escapement",
+    "name": "escapement",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#escapement",
+    "files": [
+      "src/components/gallery/circle-loaders/escapement.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/escapement.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/venetian",
+    "name": "venetian",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#venetian",
+    "files": [
+      "src/components/gallery/circle-loaders/venetian.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/venetian.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "circle-loaders/helix",
+    "name": "helix",
+    "host": "circleloaders.dominikakissi.com",
+    "library": "circle-loaders",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://circleloaders.dominikakissi.com/#helix",
+    "files": [
+      "src/components/gallery/circle-loaders/helix.svg"
+    ],
+    "svg": "src/components/gallery/circle-loaders/helix.svg",
+    "dependencies": [],
+    "usage": "Save as SVG. Use it as an image or inline SVG. The style block contains all keyframes; keep it intact. Set color and --paper to match your theme."
+  },
+  {
+    "id": "kibo/announcement",
+    "name": "announcement",
+    "host": "www.kibo-ui.com",
+    "library": "kibo",
+    "license": "MIT",
+    "sourceUrl": "https://www.kibo-ui.com/r/announcement.json",
+    "files": [
+      "src/components/gallery/kibo/announcement/demo.tsx",
+      "src/components/gallery/kibo/announcement/component.tsx"
+    ],
+    "demo": "src/components/gallery/kibo/announcement/demo.tsx",
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "usage": "Render Demo. Install the official Kibo component and its shadcn dependencies; preserve these demo props.",
+    "installCommand": "npx shadcn@latest add https://www.kibo-ui.com/r/announcement.json"
+  },
+  {
+    "id": "kibo/avatar-stack",
+    "name": "avatar-stack",
+    "host": "www.kibo-ui.com",
+    "library": "kibo",
+    "license": "MIT",
+    "sourceUrl": "https://www.kibo-ui.com/r/avatar-stack.json",
+    "files": [
+      "src/components/gallery/kibo/avatar-stack/demo.tsx",
+      "src/components/gallery/kibo/avatar-stack/component.tsx"
+    ],
+    "demo": "src/components/gallery/kibo/avatar-stack/demo.tsx",
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "usage": "Render Demo. Install the official Kibo component and its shadcn dependencies; preserve these demo props.",
+    "installCommand": "npx shadcn@latest add https://www.kibo-ui.com/r/avatar-stack.json"
+  },
+  {
+    "id": "kibo/status",
+    "name": "status",
+    "host": "www.kibo-ui.com",
+    "library": "kibo",
+    "license": "MIT",
+    "sourceUrl": "https://www.kibo-ui.com/r/status.json",
+    "files": [
+      "src/components/gallery/kibo/status/demo.tsx",
+      "src/components/gallery/kibo/status/component.tsx"
+    ],
+    "demo": "src/components/gallery/kibo/status/demo.tsx",
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "usage": "Render Demo. Install the official Kibo component and its shadcn dependencies; preserve these demo props.",
+    "installCommand": "npx shadcn@latest add https://www.kibo-ui.com/r/status.json"
+  },
+  {
+    "id": "kibo/rating",
+    "name": "rating",
+    "host": "www.kibo-ui.com",
+    "library": "kibo",
+    "license": "MIT",
+    "sourceUrl": "https://www.kibo-ui.com/r/rating.json",
+    "files": [
+      "src/components/gallery/kibo/rating/demo.tsx",
+      "src/components/gallery/kibo/rating/component.tsx"
+    ],
+    "demo": "src/components/gallery/kibo/rating/demo.tsx",
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "usage": "Render Demo. Install the official Kibo component and its shadcn dependencies; preserve these demo props.",
+    "installCommand": "npx shadcn@latest add https://www.kibo-ui.com/r/rating.json"
+  },
+  {
+    "id": "kibo/comparison",
+    "name": "comparison",
+    "host": "www.kibo-ui.com",
+    "library": "kibo",
+    "license": "MIT",
+    "sourceUrl": "https://www.kibo-ui.com/r/comparison.json",
+    "files": [
+      "src/components/gallery/kibo/comparison/demo.tsx",
+      "src/components/gallery/kibo/comparison/component.tsx"
+    ],
+    "demo": "src/components/gallery/kibo/comparison/demo.tsx",
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "usage": "Render Demo. Install the official Kibo component and its shadcn dependencies; preserve these demo props.",
+    "installCommand": "npx shadcn@latest add https://www.kibo-ui.com/r/comparison.json"
+  },
+  {
+    "id": "kibo/pill",
+    "name": "pill",
+    "host": "www.kibo-ui.com",
+    "library": "kibo",
+    "license": "MIT",
+    "sourceUrl": "https://www.kibo-ui.com/r/pill.json",
+    "files": [
+      "src/components/gallery/kibo/pill/demo.tsx",
+      "src/components/gallery/kibo/pill/component.tsx"
+    ],
+    "demo": "src/components/gallery/kibo/pill/demo.tsx",
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "usage": "Render Demo. Install the official Kibo component and its shadcn dependencies; preserve these demo props.",
+    "installCommand": "npx shadcn@latest add https://www.kibo-ui.com/r/pill.json"
+  },
+  {
+    "id": "kibo/snippet",
+    "name": "snippet",
+    "host": "www.kibo-ui.com",
+    "library": "kibo",
+    "license": "MIT",
+    "sourceUrl": "https://www.kibo-ui.com/r/snippet.json",
+    "files": [
+      "src/components/gallery/kibo/snippet/demo.tsx",
+      "src/components/gallery/kibo/snippet/component.tsx"
+    ],
+    "demo": "src/components/gallery/kibo/snippet/demo.tsx",
+    "dependencies": [
+      "lucide-react",
+      "motion",
+      "@radix-ui/react-use-controllable-state"
+    ],
+    "usage": "Render Demo. Install the official Kibo component and its shadcn dependencies; preserve these demo props.",
+    "installCommand": "npx shadcn@latest add https://www.kibo-ui.com/r/snippet.json"
+  }
+]

@@ -1,0 +1,1409 @@
+[
+  {
+    "id": "ai-elements/agent",
+    "library": "ai-elements",
+    "key": "agent",
+    "name": "agent",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/artifact",
+    "library": "ai-elements",
+    "key": "artifact",
+    "name": "artifact",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/attachments",
+    "library": "ai-elements",
+    "key": "attachments",
+    "name": "attachments",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/audio-player",
+    "library": "ai-elements",
+    "key": "audio-player",
+    "name": "audio-player",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/canvas",
+    "library": "ai-elements",
+    "key": "canvas",
+    "name": "canvas",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/chain-of-thought",
+    "library": "ai-elements",
+    "key": "chain-of-thought",
+    "name": "chain-of-thought",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/checkpoint",
+    "library": "ai-elements",
+    "key": "checkpoint",
+    "name": "checkpoint",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/code-block",
+    "library": "ai-elements",
+    "key": "code-block",
+    "name": "code-block",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/commit",
+    "library": "ai-elements",
+    "key": "commit",
+    "name": "commit",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/confirmation",
+    "library": "ai-elements",
+    "key": "confirmation",
+    "name": "confirmation",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/connection",
+    "library": "ai-elements",
+    "key": "connection",
+    "name": "connection",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/context",
+    "library": "ai-elements",
+    "key": "context",
+    "name": "context",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/controls",
+    "library": "ai-elements",
+    "key": "controls",
+    "name": "controls",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/conversation",
+    "library": "ai-elements",
+    "key": "conversation",
+    "name": "conversation",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/edge",
+    "library": "ai-elements",
+    "key": "edge",
+    "name": "edge",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/environment-variables",
+    "library": "ai-elements",
+    "key": "environment-variables",
+    "name": "environment-variables",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/file-tree",
+    "library": "ai-elements",
+    "key": "file-tree",
+    "name": "file-tree",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/image",
+    "library": "ai-elements",
+    "key": "image",
+    "name": "image",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/inline-citation",
+    "library": "ai-elements",
+    "key": "inline-citation",
+    "name": "inline-citation",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/jsx-preview",
+    "library": "ai-elements",
+    "key": "jsx-preview",
+    "name": "jsx-preview",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/message",
+    "library": "ai-elements",
+    "key": "message",
+    "name": "message",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/mic-selector",
+    "library": "ai-elements",
+    "key": "mic-selector",
+    "name": "mic-selector",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/model-selector",
+    "library": "ai-elements",
+    "key": "model-selector",
+    "name": "model-selector",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/node",
+    "library": "ai-elements",
+    "key": "node",
+    "name": "node",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/open-in-chat",
+    "library": "ai-elements",
+    "key": "open-in-chat",
+    "name": "open-in-chat",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/package-info",
+    "library": "ai-elements",
+    "key": "package-info",
+    "name": "package-info",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/panel",
+    "library": "ai-elements",
+    "key": "panel",
+    "name": "panel",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/persona",
+    "library": "ai-elements",
+    "key": "persona",
+    "name": "persona",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/plan",
+    "library": "ai-elements",
+    "key": "plan",
+    "name": "plan",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/prompt-input",
+    "library": "ai-elements",
+    "key": "prompt-input",
+    "name": "prompt-input",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/question",
+    "library": "ai-elements",
+    "key": "question",
+    "name": "question",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/queue",
+    "library": "ai-elements",
+    "key": "queue",
+    "name": "queue",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/reasoning",
+    "library": "ai-elements",
+    "key": "reasoning",
+    "name": "reasoning",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/sandbox",
+    "library": "ai-elements",
+    "key": "sandbox",
+    "name": "sandbox",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/schema-display",
+    "library": "ai-elements",
+    "key": "schema-display",
+    "name": "schema-display",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/shimmer",
+    "library": "ai-elements",
+    "key": "shimmer",
+    "name": "shimmer",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/snippet",
+    "library": "ai-elements",
+    "key": "snippet",
+    "name": "snippet",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/sources",
+    "library": "ai-elements",
+    "key": "sources",
+    "name": "sources",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/speech-input",
+    "library": "ai-elements",
+    "key": "speech-input",
+    "name": "speech-input",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/stack-trace",
+    "library": "ai-elements",
+    "key": "stack-trace",
+    "name": "stack-trace",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/suggestion",
+    "library": "ai-elements",
+    "key": "suggestion",
+    "name": "suggestion",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/task",
+    "library": "ai-elements",
+    "key": "task",
+    "name": "task",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/terminal",
+    "library": "ai-elements",
+    "key": "terminal",
+    "name": "terminal",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/test-results",
+    "library": "ai-elements",
+    "key": "test-results",
+    "name": "test-results",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/tool",
+    "library": "ai-elements",
+    "key": "tool",
+    "name": "tool",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/toolbar",
+    "library": "ai-elements",
+    "key": "toolbar",
+    "name": "toolbar",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/transcription",
+    "library": "ai-elements",
+    "key": "transcription",
+    "name": "transcription",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/voice-selector",
+    "library": "ai-elements",
+    "key": "voice-selector",
+    "name": "voice-selector",
+    "registryUrl": null
+  },
+  {
+    "id": "ai-elements/web-preview",
+    "library": "ai-elements",
+    "key": "web-preview",
+    "name": "web-preview",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/accordion",
+    "library": "shadcn",
+    "key": "accordion",
+    "name": "accordion",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/alert",
+    "library": "shadcn",
+    "key": "alert",
+    "name": "alert",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/avatar",
+    "library": "shadcn",
+    "key": "avatar",
+    "name": "avatar",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/badge",
+    "library": "shadcn",
+    "key": "badge",
+    "name": "badge",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/breadcrumb",
+    "library": "shadcn",
+    "key": "breadcrumb",
+    "name": "breadcrumb",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/button-group",
+    "library": "shadcn",
+    "key": "button-group",
+    "name": "button-group",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/button",
+    "library": "shadcn",
+    "key": "button",
+    "name": "button",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/card",
+    "library": "shadcn",
+    "key": "card",
+    "name": "card",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/checkbox",
+    "library": "shadcn",
+    "key": "checkbox",
+    "name": "checkbox",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/collapsible",
+    "library": "shadcn",
+    "key": "collapsible",
+    "name": "collapsible",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/empty",
+    "library": "shadcn",
+    "key": "empty",
+    "name": "empty",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/field",
+    "library": "shadcn",
+    "key": "field",
+    "name": "field",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/input-group",
+    "library": "shadcn",
+    "key": "input-group",
+    "name": "input-group",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/input",
+    "library": "shadcn",
+    "key": "input",
+    "name": "input",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/item",
+    "library": "shadcn",
+    "key": "item",
+    "name": "item",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/kbd",
+    "library": "shadcn",
+    "key": "kbd",
+    "name": "kbd",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/label",
+    "library": "shadcn",
+    "key": "label",
+    "name": "label",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/native-select",
+    "library": "shadcn",
+    "key": "native-select",
+    "name": "native-select",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/pagination",
+    "library": "shadcn",
+    "key": "pagination",
+    "name": "pagination",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/progress",
+    "library": "shadcn",
+    "key": "progress",
+    "name": "progress",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/radio-group",
+    "library": "shadcn",
+    "key": "radio-group",
+    "name": "radio-group",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/select",
+    "library": "shadcn",
+    "key": "select",
+    "name": "select",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/separator",
+    "library": "shadcn",
+    "key": "separator",
+    "name": "separator",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/skeleton",
+    "library": "shadcn",
+    "key": "skeleton",
+    "name": "skeleton",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/slider",
+    "library": "shadcn",
+    "key": "slider",
+    "name": "slider",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/spinner",
+    "library": "shadcn",
+    "key": "spinner",
+    "name": "spinner",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/switch",
+    "library": "shadcn",
+    "key": "switch",
+    "name": "switch",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/table",
+    "library": "shadcn",
+    "key": "table",
+    "name": "table",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/tabs",
+    "library": "shadcn",
+    "key": "tabs",
+    "name": "tabs",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/textarea",
+    "library": "shadcn",
+    "key": "textarea",
+    "name": "textarea",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/toggle-group",
+    "library": "shadcn",
+    "key": "toggle-group",
+    "name": "toggle-group",
+    "registryUrl": null
+  },
+  {
+    "id": "shadcn/toggle",
+    "library": "shadcn",
+    "key": "toggle",
+    "name": "toggle",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/dot",
+    "library": "inkling",
+    "key": "dot",
+    "name": "dot",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/goo",
+    "library": "inkling",
+    "key": "goo",
+    "name": "goo",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/scramble",
+    "library": "inkling",
+    "key": "scramble",
+    "name": "scramble",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/block",
+    "library": "inkling",
+    "key": "block",
+    "name": "block",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/underline",
+    "library": "inkling",
+    "key": "underline",
+    "name": "underline",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/drop",
+    "library": "inkling",
+    "key": "drop",
+    "name": "drop",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/typewriter",
+    "library": "inkling",
+    "key": "typewriter",
+    "name": "typewriter",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/fill",
+    "library": "inkling",
+    "key": "fill",
+    "name": "fill",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/shimmer",
+    "library": "inkling",
+    "key": "shimmer",
+    "name": "shimmer",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/breathe",
+    "library": "inkling",
+    "key": "breathe",
+    "name": "breathe",
+    "registryUrl": null
+  },
+  {
+    "id": "inkling/ripple",
+    "library": "inkling",
+    "key": "ripple",
+    "name": "ripple",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/button",
+    "library": "hatch",
+    "key": "button",
+    "name": "button",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/card",
+    "library": "hatch",
+    "key": "card",
+    "name": "card",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/badge",
+    "library": "hatch",
+    "key": "badge",
+    "name": "badge",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/progress",
+    "library": "hatch",
+    "key": "progress",
+    "name": "progress",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/slider",
+    "library": "hatch",
+    "key": "slider",
+    "name": "slider",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/switch",
+    "library": "hatch",
+    "key": "switch",
+    "name": "switch",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/checkbox",
+    "library": "hatch",
+    "key": "checkbox",
+    "name": "checkbox",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/input",
+    "library": "hatch",
+    "key": "input",
+    "name": "input",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/skeleton",
+    "library": "hatch",
+    "key": "skeleton",
+    "name": "skeleton",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/empty",
+    "library": "hatch",
+    "key": "empty",
+    "name": "empty",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/tile-lines",
+    "library": "hatch",
+    "key": "tile-lines",
+    "name": "tile-lines",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/tile-cross",
+    "library": "hatch",
+    "key": "tile-cross",
+    "name": "tile-cross",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/tile-dots",
+    "library": "hatch",
+    "key": "tile-dots",
+    "name": "tile-dots",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/tile-steel",
+    "library": "hatch",
+    "key": "tile-steel",
+    "name": "tile-steel",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/svg-lines",
+    "library": "hatch",
+    "key": "svg-lines",
+    "name": "svg-lines",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/svg-cross",
+    "library": "hatch",
+    "key": "svg-cross",
+    "name": "svg-cross",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/svg-dots",
+    "library": "hatch",
+    "key": "svg-dots",
+    "name": "svg-dots",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/svg-steel",
+    "library": "hatch",
+    "key": "svg-steel",
+    "name": "svg-steel",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/soft-lines",
+    "library": "hatch",
+    "key": "soft-lines",
+    "name": "soft-lines",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/soft-cross",
+    "library": "hatch",
+    "key": "soft-cross",
+    "name": "soft-cross",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/soft-dots",
+    "library": "hatch",
+    "key": "soft-dots",
+    "name": "soft-dots",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/soft-steel",
+    "library": "hatch",
+    "key": "soft-steel",
+    "name": "soft-steel",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/funky-zigzag",
+    "library": "hatch",
+    "key": "funky-zigzag",
+    "name": "funky-zigzag",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/funky-waves",
+    "library": "hatch",
+    "key": "funky-waves",
+    "name": "funky-waves",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/funky-wavy",
+    "library": "hatch",
+    "key": "funky-wavy",
+    "name": "funky-wavy",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/funky-retro",
+    "library": "hatch",
+    "key": "funky-retro",
+    "name": "funky-retro",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/funky-brick",
+    "library": "hatch",
+    "key": "funky-brick",
+    "name": "funky-brick",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/funky-plus",
+    "library": "hatch",
+    "key": "funky-plus",
+    "name": "funky-plus",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/funky-rings",
+    "library": "hatch",
+    "key": "funky-rings",
+    "name": "funky-rings",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/funky-staggered",
+    "library": "hatch",
+    "key": "funky-staggered",
+    "name": "funky-staggered",
+    "registryUrl": null
+  },
+  {
+    "id": "hatch/funky-checker",
+    "library": "hatch",
+    "key": "funky-checker",
+    "name": "funky-checker",
+    "registryUrl": null
+  },
+  {
+    "id": "magicui/marquee",
+    "library": "magicui",
+    "key": "marquee",
+    "name": "marquee",
+    "registryUrl": "https://magicui.design/r/marquee.json"
+  },
+  {
+    "id": "magicui/border-beam",
+    "library": "magicui",
+    "key": "border-beam",
+    "name": "border-beam",
+    "registryUrl": "https://magicui.design/r/border-beam.json"
+  },
+  {
+    "id": "magicui/shine-border",
+    "library": "magicui",
+    "key": "shine-border",
+    "name": "shine-border",
+    "registryUrl": "https://magicui.design/r/shine-border.json"
+  },
+  {
+    "id": "magicui/number-ticker",
+    "library": "magicui",
+    "key": "number-ticker",
+    "name": "number-ticker",
+    "registryUrl": "https://magicui.design/r/number-ticker.json"
+  },
+  {
+    "id": "magicui/word-rotate",
+    "library": "magicui",
+    "key": "word-rotate",
+    "name": "word-rotate",
+    "registryUrl": "https://magicui.design/r/word-rotate.json"
+  },
+  {
+    "id": "magicui/blur-fade",
+    "library": "magicui",
+    "key": "blur-fade",
+    "name": "blur-fade",
+    "registryUrl": "https://magicui.design/r/blur-fade.json"
+  },
+  {
+    "id": "magicui/dot-pattern",
+    "library": "magicui",
+    "key": "dot-pattern",
+    "name": "dot-pattern",
+    "registryUrl": "https://magicui.design/r/dot-pattern.json"
+  },
+  {
+    "id": "magicui/shimmer-button",
+    "library": "magicui",
+    "key": "shimmer-button",
+    "name": "shimmer-button",
+    "registryUrl": "https://magicui.design/r/shimmer-button.json"
+  },
+  {
+    "id": "aceternity/background-beams",
+    "library": "aceternity",
+    "key": "background-beams",
+    "name": "background-beams",
+    "registryUrl": "https://ui.aceternity.com/registry/background-beams.json"
+  },
+  {
+    "id": "aceternity/background-gradient",
+    "library": "aceternity",
+    "key": "background-gradient",
+    "name": "background-gradient",
+    "registryUrl": "https://ui.aceternity.com/registry/background-gradient.json"
+  },
+  {
+    "id": "aceternity/text-generate-effect",
+    "library": "aceternity",
+    "key": "text-generate-effect",
+    "name": "text-generate-effect",
+    "registryUrl": "https://ui.aceternity.com/registry/text-generate-effect.json"
+  },
+  {
+    "id": "aceternity/typewriter-effect",
+    "library": "aceternity",
+    "key": "typewriter-effect",
+    "name": "typewriter-effect",
+    "registryUrl": "https://ui.aceternity.com/registry/typewriter-effect.json"
+  },
+  {
+    "id": "aceternity/wobble-card",
+    "library": "aceternity",
+    "key": "wobble-card",
+    "name": "wobble-card",
+    "registryUrl": "https://ui.aceternity.com/registry/wobble-card.json"
+  },
+  {
+    "id": "aceternity/hover-border-gradient",
+    "library": "aceternity",
+    "key": "hover-border-gradient",
+    "name": "hover-border-gradient",
+    "registryUrl": "https://ui.aceternity.com/registry/hover-border-gradient.json"
+  },
+  {
+    "id": "aceternity/moving-border",
+    "library": "aceternity",
+    "key": "moving-border",
+    "name": "moving-border",
+    "registryUrl": "https://ui.aceternity.com/registry/moving-border.json"
+  },
+  {
+    "id": "aceternity/bento-grid",
+    "library": "aceternity",
+    "key": "bento-grid",
+    "name": "bento-grid",
+    "registryUrl": "https://ui.aceternity.com/registry/bento-grid.json"
+  },
+  {
+    "id": "reactbits/BlurText-TS-TW",
+    "library": "reactbits",
+    "key": "BlurText-TS-TW",
+    "name": "BlurText",
+    "registryUrl": "https://reactbits.dev/r/BlurText-TS-TW.json"
+  },
+  {
+    "id": "reactbits/ShinyText-TS-TW",
+    "library": "reactbits",
+    "key": "ShinyText-TS-TW",
+    "name": "ShinyText",
+    "registryUrl": "https://reactbits.dev/r/ShinyText-TS-TW.json"
+  },
+  {
+    "id": "reactbits/GradientText-TS-TW",
+    "library": "reactbits",
+    "key": "GradientText-TS-TW",
+    "name": "GradientText",
+    "registryUrl": "https://reactbits.dev/r/GradientText-TS-TW.json"
+  },
+  {
+    "id": "reactbits/CountUp-TS-TW",
+    "library": "reactbits",
+    "key": "CountUp-TS-TW",
+    "name": "CountUp",
+    "registryUrl": "https://reactbits.dev/r/CountUp-TS-TW.json"
+  },
+  {
+    "id": "reactbits/FadeContent-TS-TW",
+    "library": "reactbits",
+    "key": "FadeContent-TS-TW",
+    "name": "FadeContent",
+    "registryUrl": "https://reactbits.dev/r/FadeContent-TS-TW.json"
+  },
+  {
+    "id": "reactbits/ClickSpark-TS-TW",
+    "library": "reactbits",
+    "key": "ClickSpark-TS-TW",
+    "name": "ClickSpark",
+    "registryUrl": "https://reactbits.dev/r/ClickSpark-TS-TW.json"
+  },
+  {
+    "id": "reactbits/StarBorder-TS-TW",
+    "library": "reactbits",
+    "key": "StarBorder-TS-TW",
+    "name": "StarBorder",
+    "registryUrl": "https://reactbits.dev/r/StarBorder-TS-TW.json"
+  },
+  {
+    "id": "reactbits/TiltedCard-TS-TW",
+    "library": "reactbits",
+    "key": "TiltedCard-TS-TW",
+    "name": "TiltedCard",
+    "registryUrl": "https://reactbits.dev/r/TiltedCard-TS-TW.json"
+  },
+  {
+    "id": "baseui/switch",
+    "library": "baseui",
+    "key": "switch",
+    "name": "switch",
+    "registryUrl": null
+  },
+  {
+    "id": "baseui/checkbox",
+    "library": "baseui",
+    "key": "checkbox",
+    "name": "checkbox",
+    "registryUrl": null
+  },
+  {
+    "id": "baseui/toggle",
+    "library": "baseui",
+    "key": "toggle",
+    "name": "toggle",
+    "registryUrl": null
+  },
+  {
+    "id": "baseui/progress",
+    "library": "baseui",
+    "key": "progress",
+    "name": "progress",
+    "registryUrl": null
+  },
+  {
+    "id": "baseui/slider",
+    "library": "baseui",
+    "key": "slider",
+    "name": "slider",
+    "registryUrl": null
+  },
+  {
+    "id": "baseui/accordion",
+    "library": "baseui",
+    "key": "accordion",
+    "name": "accordion",
+    "registryUrl": null
+  },
+  {
+    "id": "sonner/success",
+    "library": "sonner",
+    "key": "success",
+    "name": "success",
+    "registryUrl": null
+  },
+  {
+    "id": "sonner/error",
+    "library": "sonner",
+    "key": "error",
+    "name": "error",
+    "registryUrl": null
+  },
+  {
+    "id": "sonner/info",
+    "library": "sonner",
+    "key": "info",
+    "name": "info",
+    "registryUrl": null
+  },
+  {
+    "id": "sonner/warning",
+    "library": "sonner",
+    "key": "warning",
+    "name": "warning",
+    "registryUrl": null
+  },
+  {
+    "id": "sonner/loading",
+    "library": "sonner",
+    "key": "loading",
+    "name": "loading",
+    "registryUrl": null
+  },
+  {
+    "id": "vaul/bottom-drawer",
+    "library": "vaul",
+    "key": "bottom-drawer",
+    "name": "bottom-drawer",
+    "registryUrl": null
+  },
+  {
+    "id": "vaul/side-drawer",
+    "library": "vaul",
+    "key": "side-drawer",
+    "name": "side-drawer",
+    "registryUrl": null
+  },
+  {
+    "id": "vaul/left-drawer",
+    "library": "vaul",
+    "key": "left-drawer",
+    "name": "left-drawer",
+    "registryUrl": null
+  },
+  {
+    "id": "cmdk/command-menu",
+    "library": "cmdk",
+    "key": "command-menu",
+    "name": "command-menu",
+    "registryUrl": null
+  },
+  {
+    "id": "cmdk/navigation",
+    "library": "cmdk",
+    "key": "navigation",
+    "name": "navigation",
+    "registryUrl": null
+  },
+  {
+    "id": "cmdk/actions",
+    "library": "cmdk",
+    "key": "actions",
+    "name": "actions",
+    "registryUrl": null
+  },
+  {
+    "id": "motion/spring",
+    "library": "motion",
+    "key": "spring",
+    "name": "spring",
+    "registryUrl": null
+  },
+  {
+    "id": "motion/stagger",
+    "library": "motion",
+    "key": "stagger",
+    "name": "stagger",
+    "registryUrl": null
+  },
+  {
+    "id": "motion/hover",
+    "library": "motion",
+    "key": "hover",
+    "name": "hover",
+    "registryUrl": null
+  },
+  {
+    "id": "motion/drag",
+    "library": "motion",
+    "key": "drag",
+    "name": "drag",
+    "registryUrl": null
+  },
+  {
+    "id": "motion/layout",
+    "library": "motion",
+    "key": "layout",
+    "name": "layout",
+    "registryUrl": null
+  },
+  {
+    "id": "motion/exit",
+    "library": "motion",
+    "key": "exit",
+    "name": "exit",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/latitude",
+    "library": "circle-loaders",
+    "key": "latitude",
+    "name": "latitude",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/scanline",
+    "library": "circle-loaders",
+    "key": "scanline",
+    "name": "scanline",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/waveform",
+    "library": "circle-loaders",
+    "key": "waveform",
+    "name": "waveform",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/aperture",
+    "library": "circle-loaders",
+    "key": "aperture",
+    "name": "aperture",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/meridian",
+    "library": "circle-loaders",
+    "key": "meridian",
+    "name": "meridian",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/halftone",
+    "library": "circle-loaders",
+    "key": "halftone",
+    "name": "halftone",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/corona",
+    "library": "circle-loaders",
+    "key": "corona",
+    "name": "corona",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/moire",
+    "library": "circle-loaders",
+    "key": "moire",
+    "name": "moire",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/lissajous",
+    "library": "circle-loaders",
+    "key": "lissajous",
+    "name": "lissajous",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/orbit",
+    "library": "circle-loaders",
+    "key": "orbit",
+    "name": "orbit",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/iris",
+    "library": "circle-loaders",
+    "key": "iris",
+    "name": "iris",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/cascade",
+    "library": "circle-loaders",
+    "key": "cascade",
+    "name": "cascade",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/radar",
+    "library": "circle-loaders",
+    "key": "radar",
+    "name": "radar",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/gyroscope",
+    "library": "circle-loaders",
+    "key": "gyroscope",
+    "name": "gyroscope",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/tide",
+    "library": "circle-loaders",
+    "key": "tide",
+    "name": "tide",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/gooey",
+    "library": "circle-loaders",
+    "key": "gooey",
+    "name": "gooey",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/rotor",
+    "library": "circle-loaders",
+    "key": "rotor",
+    "name": "rotor",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/tunnel",
+    "library": "circle-loaders",
+    "key": "tunnel",
+    "name": "tunnel",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/cardioid",
+    "library": "circle-loaders",
+    "key": "cardioid",
+    "name": "cardioid",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/constellation",
+    "library": "circle-loaders",
+    "key": "constellation",
+    "name": "constellation",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/volute",
+    "library": "circle-loaders",
+    "key": "volute",
+    "name": "volute",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/escapement",
+    "library": "circle-loaders",
+    "key": "escapement",
+    "name": "escapement",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/venetian",
+    "library": "circle-loaders",
+    "key": "venetian",
+    "name": "venetian",
+    "registryUrl": null
+  },
+  {
+    "id": "circle-loaders/helix",
+    "library": "circle-loaders",
+    "key": "helix",
+    "name": "helix",
+    "registryUrl": null
+  },
+  {
+    "id": "kibo/announcement",
+    "library": "kibo",
+    "key": "announcement",
+    "name": "announcement",
+    "registryUrl": "npx shadcn@latest add https://www.kibo-ui.com/r/announcement.json"
+  },
+  {
+    "id": "kibo/avatar-stack",
+    "library": "kibo",
+    "key": "avatar-stack",
+    "name": "avatar-stack",
+    "registryUrl": "npx shadcn@latest add https://www.kibo-ui.com/r/avatar-stack.json"
+  },
+  {
+    "id": "kibo/status",
+    "library": "kibo",
+    "key": "status",
+    "name": "status",
+    "registryUrl": "npx shadcn@latest add https://www.kibo-ui.com/r/status.json"
+  },
+  {
+    "id": "kibo/rating",
+    "library": "kibo",
+    "key": "rating",
+    "name": "rating",
+    "registryUrl": "npx shadcn@latest add https://www.kibo-ui.com/r/rating.json"
+  },
+  {
+    "id": "kibo/comparison",
+    "library": "kibo",
+    "key": "comparison",
+    "name": "comparison",
+    "registryUrl": "npx shadcn@latest add https://www.kibo-ui.com/r/comparison.json"
+  },
+  {
+    "id": "kibo/pill",
+    "library": "kibo",
+    "key": "pill",
+    "name": "pill",
+    "registryUrl": "npx shadcn@latest add https://www.kibo-ui.com/r/pill.json"
+  },
+  {
+    "id": "kibo/snippet",
+    "library": "kibo",
+    "key": "snippet",
+    "name": "snippet",
+    "registryUrl": "npx shadcn@latest add https://www.kibo-ui.com/r/snippet.json"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "name": "e-munn",
+  "private": true,
+  "workspaces": ["sleazy-docs", "hatch", "text-loaders"],
+  "scripts": {
+    "dev": "npm run dev -w sleazy-docs & npm run dev -w hatch & npm run dev -w text-loaders & wait"
+  }
+}

@@ -1,0 +1,43 @@
+/* soft: the tile method with lower contrast and wider spacing, so leftover shimmer on scaled displays shows less. */
+[class*="soft-"] {
+  --hatch-color: #444;
+  --hatch-line: 1px;
+  /* Scale freely with --hatch-scale; --hatch-min is the floor. Whole pixels keep every tile identical. */
+  --hatch-scale: 1;
+  --hatch-min: 12px;
+  --tile: round(max(var(--hatch-min), 16px * var(--hatch-scale)), 1px);
+  --h: calc(var(--hatch-line) / 2);
+}
+@media (resolution >= 2dppx) {
+  [class*="soft-"] { --hatch-line: 0.5px; }
+}
+/* patterns */
+.soft-lines {
+  --hatch-bg: linear-gradient(45deg,
+    transparent calc(25% - var(--h)), var(--hatch-color) 0 calc(25% + var(--h)),
+    transparent 0 calc(75% - var(--h)), var(--hatch-color) 0 calc(75% + var(--h)), transparent 0)
+    0 0 / var(--tile) var(--tile);
+  background: var(--hatch-bg);
+}
+.soft-cross {
+  --hatch-bg:
+    linear-gradient(45deg,
+      transparent calc(25% - var(--h)), var(--hatch-color) 0 calc(25% + var(--h)),
+      transparent 0 calc(75% - var(--h)), var(--hatch-color) 0 calc(75% + var(--h)), transparent 0)
+      0 0 / var(--tile) var(--tile),
+    linear-gradient(-45deg,
+      transparent calc(25% - var(--h)), var(--hatch-color) 0 calc(25% + var(--h)),
+      transparent 0 calc(75% - var(--h)), var(--hatch-color) 0 calc(75% + var(--h)), transparent 0)
+      0 0 / var(--tile) var(--tile);
+  background: var(--hatch-bg);
+}
+.soft-dots { --hatch-bg: radial-gradient(circle, var(--hatch-color) var(--hatch-line), transparent calc(var(--hatch-line) + 0.5px)) 0 0 / round(var(--tile) * 2 / 3, 1px) round(var(--tile) * 2 / 3, 1px); background: var(--hatch-bg); }
+.soft-steel {
+  --hatch-bg: linear-gradient(45deg,
+    transparent calc(25% - 0.75px - var(--h)), var(--hatch-color) 0 calc(25% - 0.75px + var(--h)),
+    transparent 0 calc(25% + 0.75px - var(--h)), var(--hatch-color) 0 calc(25% + 0.75px + var(--h)),
+    transparent 0 calc(75% - 0.75px - var(--h)), var(--hatch-color) 0 calc(75% - 0.75px + var(--h)),
+    transparent 0 calc(75% + 0.75px - var(--h)), var(--hatch-color) 0 calc(75% + 0.75px + var(--h)), transparent 0)
+    0 0 / round(var(--tile) * 1.5, 1px) round(var(--tile) * 1.5, 1px);
+  background: var(--hatch-bg);
+}

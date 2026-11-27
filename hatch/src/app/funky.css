@@ -1,0 +1,45 @@
+/* funky: playful patterns. Each has a normal and a Retina image, so lines are one physical pixel.
+   Straight patterns are drawn square by square for crisp edges; waves and rings are smooth curves.
+   Color is baked in (#888). */
+[class*="funky-"] {
+  /* Scale in whole steps only, never below 1. */
+  --hatch-scale: 1;
+  --step: max(1, round(var(--hatch-scale)));
+}
+/* patterns */
+.funky-zigzag {
+  background: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23888' d='M0 7h1v1h-1zM1 6h1v1h-1zM2 5h1v1h-1zM3 4h1v1h-1zM4 3h1v1h-1zM5 2h1v1h-1zM6 1h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 1h1v1h-1zM10 2h1v1h-1zM11 3h1v1h-1zM12 4h1v1h-1zM13 5h1v1h-1zM14 6h1v1h-1zM15 7h1v1h-1z'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23888' d='M0 15h1v1h-1zM1 14h1v1h-1zM2 13h1v1h-1zM3 12h1v1h-1zM4 11h1v1h-1zM5 10h1v1h-1zM6 9h1v1h-1zM7 8h1v1h-1zM8 7h1v1h-1zM9 6h1v1h-1zM10 5h1v1h-1zM11 4h1v1h-1zM12 3h1v1h-1zM13 2h1v1h-1zM14 1h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 1h1v1h-1zM18 2h1v1h-1zM19 3h1v1h-1zM20 4h1v1h-1zM21 5h1v1h-1zM22 6h1v1h-1zM23 7h1v1h-1zM24 8h1v1h-1zM25 9h1v1h-1zM26 10h1v1h-1zM27 11h1v1h-1zM28 12h1v1h-1zM29 13h1v1h-1zM30 14h1v1h-1zM31 15h1v1h-1z'/%3E%3C/svg%3E") 2x)
+    0 0 / calc(16px * var(--step)) calc(8px * var(--step));
+}
+.funky-waves {
+  background: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath fill='none' stroke='%23888' stroke-width='1' d='M0 4.0Q6 1.0 12 4.0T24 4.0'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 16'%3E%3Cpath fill='none' stroke='%23888' stroke-width='1' d='M0 8.0Q12 2.0 24 8.0T48 8.0'/%3E%3C/svg%3E") 2x)
+    0 0 / calc(24px * var(--step)) calc(8px * var(--step));
+}
+.funky-wavy {
+  background: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath fill='none' stroke='%23888' stroke-width='1' d='M0 5.0Q3 -2.0 6 5.0T12 5.0'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill='none' stroke='%23888' stroke-width='1' d='M0 10.0Q6 -4.0 12 10.0T24 10.0'/%3E%3C/svg%3E") 2x)
+    0 0 / calc(12px * var(--step)) calc(10px * var(--step));
+}
+.funky-retro {
+  background: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Cpath fill='none' stroke='%23888' stroke-width='1' d='M0 6Q8 0 16 6T32 6M0 8Q8 2 16 8T32 8M0 10Q8 4 16 10T32 10'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'%3E%3Cpath fill='none' stroke='%23888' stroke-width='1' d='M0 12Q16 0 32 12T64 12M0 16Q16 4 32 16T64 16M0 20Q16 8 32 20T64 20'/%3E%3C/svg%3E") 2x)
+    0 0 / calc(32px * var(--step)) calc(16px * var(--step));
+}
+.funky-brick {
+  background: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23888' d='M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1z'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24' shape-rendering='crispEdges'%3E%3Cpath fill='%23888' d='M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM39 0h1v1h-1zM40 0h1v1h-1zM41 0h1v1h-1zM42 0h1v1h-1zM43 0h1v1h-1zM44 0h1v1h-1zM45 0h1v1h-1zM46 0h1v1h-1zM47 0h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM35 12h1v1h-1zM36 12h1v1h-1zM37 12h1v1h-1zM38 12h1v1h-1zM39 12h1v1h-1zM40 12h1v1h-1zM41 12h1v1h-1zM42 12h1v1h-1zM43 12h1v1h-1zM44 12h1v1h-1zM45 12h1v1h-1zM46 12h1v1h-1zM47 12h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM0 7h1v1h-1zM0 8h1v1h-1zM0 9h1v1h-1zM0 10h1v1h-1zM0 11h1v1h-1zM24 13h1v1h-1zM24 14h1v1h-1zM24 15h1v1h-1zM24 16h1v1h-1zM24 17h1v1h-1zM24 18h1v1h-1zM24 19h1v1h-1zM24 20h1v1h-1zM24 21h1v1h-1zM24 22h1v1h-1zM24 23h1v1h-1z'/%3E%3C/svg%3E") 2x)
+    0 0 / calc(24px * var(--step)) calc(12px * var(--step));
+}
+.funky-plus {
+  background: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23888' d='M4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 7h1v1h-1zM6 8h1v1h-1z'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath fill='%23888' d='M8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 13h1v1h-1zM12 14h1v1h-1zM12 15h1v1h-1zM12 16h1v1h-1z'/%3E%3C/svg%3E") 2x)
+    0 0 / calc(12px * var(--step)) calc(12px * var(--step));
+}
+.funky-rings {
+  background: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8.0' cy='8.0' r='5' fill='none' stroke='%23888' stroke-width='1'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16.0' cy='16.0' r='10' fill='none' stroke='%23888' stroke-width='1'/%3E%3C/svg%3E") 2x)
+    0 0 / calc(16px * var(--step)) calc(16px * var(--step));
+}
+.funky-staggered {
+  background: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23888' d='M0 0h1v1h-1zM4 4h1v1h-1z'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23888' d='M0 0h1v1h-1zM0 1h1v1h-1zM1 0h1v1h-1zM1 1h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1zM9 8h1v1h-1zM9 9h1v1h-1z'/%3E%3C/svg%3E") 2x)
+    0 0 / calc(8px * var(--step)) calc(8px * var(--step));
+}
+.funky-checker {
+  background: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23888' fill-opacity='0.3' d='M0 0h4v4h-4zM4 4h4v4h-4z'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23888' fill-opacity='0.3' d='M0 0h8v8h-8zM8 8h8v8h-8z'/%3E%3C/svg%3E") 2x)
+    0 0 / calc(8px * var(--step)) calc(8px * var(--step));
+}

@@ -1,0 +1,347 @@
+[
+  {
+    "id": "ai-elements",
+    "name": "Vercel AI SDK",
+    "origin": "https://elements.ai-sdk.dev",
+    "galleryPath": "/ai",
+    "aliases": [
+      "https://ai-sdk.dev/elements",
+      "https://ai-sdk.dev"
+    ],
+    "repo": "vercel/ai-elements"
+  },
+  {
+    "id": "shadcn",
+    "name": "shadcn/ui",
+    "origin": "https://ui.shadcn.com",
+    "galleryPath": "/shadcn",
+    "repo": "shadcn-ui/ui"
+  },
+  {
+    "id": "inkling",
+    "name": "Text Loaders",
+    "origin": "https://inkling.sleazydocs.com",
+    "galleryPath": "/inkling",
+    "handle": "e-munn/text-loaders"
+  },
+  {
+    "id": "hatch",
+    "name": "Hatch UI",
+    "origin": "https://hatch.sleazydocs.com",
+    "galleryPath": "/hatch",
+    "handle": "e-munn/hatch-ui"
+  },
+  {
+    "id": "magicui",
+    "name": "Magic UI",
+    "origin": "https://magicui.design",
+    "galleryPath": "/lib/magicui.design",
+    "repo": "magicuidesign/magicui"
+  },
+  {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "origin": "https://ui.aceternity.com",
+    "galleryPath": "/lib/ui.aceternity.com"
+  },
+  {
+    "id": "reactbits",
+    "name": "React Bits",
+    "origin": "https://reactbits.dev",
+    "galleryPath": "/lib/reactbits.dev",
+    "repo": "DavidHDev/react-bits"
+  },
+  {
+    "id": "baseui",
+    "name": "Base UI",
+    "origin": "https://base-ui.com",
+    "galleryPath": "/lib/base-ui.com",
+    "repo": "mui/base-ui"
+  },
+  {
+    "id": "sonner",
+    "name": "Sonner",
+    "origin": "https://sonner.emilkowal.ski",
+    "galleryPath": "/lib/sonner.emilkowal.ski",
+    "repo": "emilkowalski/sonner"
+  },
+  {
+    "id": "vaul",
+    "name": "Vaul",
+    "origin": "https://vaul.emilkowal.ski",
+    "galleryPath": "/lib/vaul.emilkowal.ski",
+    "repo": "emilkowalski/vaul"
+  },
+  {
+    "id": "cmdk",
+    "name": "cmdk",
+    "origin": "https://cmdk.paco.me",
+    "galleryPath": "/lib/cmdk.paco.me",
+    "repo": "dip/cmdk"
+  },
+  {
+    "id": "motion",
+    "name": "Motion",
+    "origin": "https://motion.dev",
+    "galleryPath": "/lib/motion.dev",
+    "repo": "motiondivision/motion"
+  },
+  {
+    "id": "circle-loaders",
+    "name": "Circle Loaders",
+    "origin": "https://circleloaders.dominikakissi.com",
+    "galleryPath": "/lib/circleloaders.dominikakissi.com"
+  },
+  {
+    "id": "kibo",
+    "name": "Kibo UI",
+    "origin": "https://www.kibo-ui.com",
+    "galleryPath": "/lib/www.kibo-ui.com",
+    "repo": "shadcnblocks/kibo"
+  },
+  {
+    "id": "mantine",
+    "name": "Mantine",
+    "origin": "https://mantine.dev",
+    "repo": "mantinedev/mantine"
+  },
+  {
+    "id": "chakra",
+    "name": "Chakra UI",
+    "origin": "https://chakra-ui.com",
+    "repo": "chakra-ui/chakra-ui"
+  },
+  {
+    "id": "mui",
+    "name": "Material UI",
+    "origin": "https://mui.com/material-ui/",
+    "repo": "mui/material-ui"
+  },
+  {
+    "id": "radix",
+    "name": "Radix UI",
+    "origin": "https://www.radix-ui.com",
+    "repo": "radix-ui/themes"
+  },
+  {
+    "id": "headlessui",
+    "name": "Headless UI",
+    "origin": "https://headlessui.com",
+    "repo": "tailwindlabs/headlessui"
+  },
+  {
+    "id": "daisyui",
+    "name": "daisyUI",
+    "origin": "https://daisyui.com",
+    "repo": "saadeghi/daisyui"
+  },
+  {
+    "id": "bootstrap",
+    "name": "Bootstrap",
+    "origin": "https://getbootstrap.com",
+    "repo": "twbs/bootstrap"
+  },
+  {
+    "id": "react-bootstrap",
+    "name": "React Bootstrap",
+    "origin": "https://react-bootstrap.netlify.app",
+    "aliases": [
+      "https://react-bootstrap.github.io"
+    ],
+    "repo": "react-bootstrap/react-bootstrap"
+  },
+  {
+    "id": "antd",
+    "name": "Ant Design",
+    "origin": "https://ant.design",
+    "repo": "ant-design/ant-design"
+  },
+  {
+    "id": "heroui",
+    "name": "HeroUI",
+    "origin": "https://www.heroui.com",
+    "aliases": [
+      "https://nextui.org"
+    ],
+    "repo": "heroui-inc/heroui"
+  },
+  {
+    "id": "fluent",
+    "name": "Fluent UI",
+    "origin": "https://fluent2.microsoft.design",
+    "aliases": [
+      "https://developer.microsoft.com/en-us/fluentui/"
+    ],
+    "repo": "microsoft/fluentui"
+  },
+  {
+    "id": "carbon",
+    "name": "Carbon Design System",
+    "origin": "https://carbondesignsystem.com",
+    "repo": "carbon-design-system/carbon"
+  },
+  {
+    "id": "react-spectrum",
+    "name": "React Spectrum",
+    "origin": "https://react-spectrum.adobe.com",
+    "aliases": [
+      "https://react-spectrum.adobe.com/react-spectrum/"
+    ],
+    "repo": "adobe/react-spectrum"
+  },
+  {
+    "id": "react-aria",
+    "name": "React Aria",
+    "origin": "https://react-aria.adobe.com",
+    "aliases": [
+      "https://react-spectrum.adobe.com/react-aria/"
+    ],
+    "repo": "adobe/react-spectrum"
+  },
+  {
+    "id": "ariakit",
+    "name": "Ariakit",
+    "origin": "https://ariakit.com",
+    "aliases": [
+      "https://ariakit.org"
+    ],
+    "repo": "ariakit/ariakit"
+  },
+  {
+    "id": "arkui",
+    "name": "Ark UI",
+    "origin": "https://ark-ui.com",
+    "repo": "chakra-ui/ark"
+  },
+  {
+    "id": "parkui",
+    "name": "Park UI",
+    "origin": "https://park-ui.com",
+    "repo": "chakra-ui/park-ui"
+  },
+  {
+    "id": "flowbite",
+    "name": "Flowbite",
+    "origin": "https://flowbite.com",
+    "repo": "themesberg/flowbite"
+  },
+  {
+    "id": "preline",
+    "name": "Preline UI",
+    "origin": "https://preline.co",
+    "repo": "htmlstreamofficial/preline"
+  },
+  {
+    "id": "tailwindplus",
+    "name": "Tailwind Plus",
+    "origin": "https://tailwindcss.com/plus",
+    "aliases": [
+      "https://tailwindui.com"
+    ]
+  },
+  {
+    "id": "primereact",
+    "name": "PrimeReact",
+    "origin": "https://primereact.dev",
+    "aliases": [
+      "https://primereact.org"
+    ],
+    "repo": "primefaces/primereact"
+  },
+  {
+    "id": "primevue",
+    "name": "PrimeVue",
+    "origin": "https://primevue.dev",
+    "aliases": [
+      "https://primevue.org"
+    ],
+    "repo": "primefaces/primevue"
+  },
+  {
+    "id": "primeng",
+    "name": "PrimeNG",
+    "origin": "https://primeng.dev",
+    "aliases": [
+      "https://primeng.org"
+    ],
+    "repo": "primefaces/primeng"
+  },
+  {
+    "id": "vuetify",
+    "name": "Vuetify",
+    "origin": "https://vuetifyjs.com",
+    "repo": "vuetifyjs/vuetify"
+  },
+  {
+    "id": "quasar",
+    "name": "Quasar",
+    "origin": "https://quasar.dev",
+    "repo": "quasarframework/quasar"
+  },
+  {
+    "id": "elementplus",
+    "name": "Element Plus",
+    "origin": "https://element-plus.org",
+    "repo": "element-plus/element-plus"
+  },
+  {
+    "id": "naiveui",
+    "name": "Naive UI",
+    "origin": "https://www.naiveui.com",
+    "repo": "tusen-ai/naive-ui"
+  },
+  {
+    "id": "nuxtui",
+    "name": "Nuxt UI",
+    "origin": "https://ui.nuxt.com",
+    "repo": "nuxt/ui"
+  },
+  {
+    "id": "shadcn-vue",
+    "name": "shadcn-vue",
+    "origin": "https://www.shadcn-vue.com",
+    "repo": "unovue/shadcn-vue"
+  },
+  {
+    "id": "shadcn-svelte",
+    "name": "shadcn-svelte",
+    "origin": "https://www.shadcn-svelte.com",
+    "repo": "huntabyte/shadcn-svelte"
+  },
+  {
+    "id": "bitsui",
+    "name": "Bits UI",
+    "origin": "https://bits-ui.com",
+    "repo": "huntabyte/bits-ui"
+  },
+  {
+    "id": "meltui",
+    "name": "Melt UI",
+    "origin": "https://melt-ui.com",
+    "repo": "melt-ui/melt-ui"
+  },
+  {
+    "id": "skeleton",
+    "name": "Skeleton",
+    "origin": "https://www.skeleton.dev",
+    "repo": "skeletonlabs/skeleton"
+  },
+  {
+    "id": "shoelace",
+    "name": "Shoelace",
+    "origin": "https://shoelace.style",
+    "repo": "shoelace-style/shoelace"
+  },
+  {
+    "id": "webawesome",
+    "name": "Web Awesome",
+    "origin": "https://webawesome.com",
+    "repo": "shoelace-style/webawesome"
+  },
+  {
+    "id": "blueprint",
+    "name": "Blueprint",
+    "origin": "https://blueprintjs.com",
+    "repo": "palantir/blueprint"
+  }
+]

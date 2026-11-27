@@ -1,0 +1,66 @@
+.text-loader { white-space: pre; }
+.text-loader > span[aria-hidden] { position: relative; display: inline-block; }
+
+/* Read once by screen readers in place of the stepping letters. */
+.text-loader-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Swaps: the letter stays in place, invisible, so it keeps its width. A glyph sits on top. */
+.text-loader:is(.dot, .scramble, .block) .on { color: transparent; }
+.text-loader:is(.dot, .scramble, .block) .on::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  color: var(--fg, currentColor);
+}
+.text-loader.block .on::after { background: var(--fg, currentColor); color: var(--bg, #000); }
+
+/* drop: the letter falls away and comes back as the step passes. */
+.text-loader.drop > span[aria-hidden] { transition: transform 180ms, opacity 180ms; }
+.text-loader.drop .on { transform: translateY(0.3em); opacity: 0; }
+
+/* underline: a bar under the current letter. */
+.text-loader.underline .on::after { content: ""; position: absolute; left: 0.05em; right: 0.05em; bottom: 0; height: 1px; background: currentColor; }
+
+/* typewriter and fill: letters past the current one are hidden or dimmed. */
+.text-loader.typewriter .ahead { color: transparent; }
+.text-loader.fill .ahead { color: var(--dim, #888); }
+
+/* Continuous: every letter runs the same loop, offset by its position. */
+.text-loader:is(.shimmer, .breathe, .ripple) > span[aria-hidden] { animation: 1.2s calc(var(--i) * 90ms) infinite ease-in-out; }
+.text-loader.shimmer > span[aria-hidden] { animation-name: text-loader-shimmer; }
+.text-loader.breathe > span[aria-hidden] { animation-name: text-loader-breathe; }
+.text-loader.ripple > span[aria-hidden] { animation-name: text-loader-ripple; }
+@keyframes text-loader-shimmer { 0%, 100% { color: var(--dim, #888); } 30% { color: var(--fg, #fff); } }
+@keyframes text-loader-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes text-loader-ripple { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-0.2em); } }
+
+/* goo: the letter shrinks and blurs while a dot grows on the same spot.
+   The filter hardens the soft edges, so the two melt into each other. */
+.text-loader.goo > span > span { display: inline-block; transition: transform 180ms, filter 180ms; }
+.text-loader.goo > span[aria-hidden]::after {
+  content: "•";
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  transform: scale(0);
+  filter: blur(3px);
+  transition: transform 180ms, filter 180ms;
+}
+.text-loader.goo .on, .text-loader.goo .off { filter: var(--text-loader-goo); }
+.text-loader.goo .on > span { transform: scale(0.2); filter: blur(4px); }
+.text-loader.goo .on::after { transform: scale(1); filter: blur(0); }
+
+/* Reduced motion: plain dimmed text. */
+@media (prefers-reduced-motion: reduce) {
+  .text-loader { opacity: 0.5; }
+  .text-loader > span, .text-loader > span > span {
+    color: inherit !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .text-loader > span::after { display: none !important; }
+}
