@@ -438,7 +438,7 @@ html.light {
 /* Category separators: a small label and a thin line, spanning the whole row. */
 .sleazy-sep { display: flex; grid-column: 1 / -1; align-items: center; gap: 12px; margin: 12px 0 -4px; color: var(--dim, #888); font-size: 13px; font-weight: 500; }
 .sleazy-sep:first-child { margin-top: 0; }
-.sleazy-sep::after { flex: 1; height: 1px; background: var(--line, #222); content: ""; }
+.sleazy-sep::before { flex: 1; min-width: 20px; height: 1px; background: var(--line, #222); content: ""; }
 
 /* Registry cards without a live preview: the component's title and what it does. */
 .sleazy-text-card { display: flex; flex-direction: column; gap: 8px; width: 320px; text-align: left; }
