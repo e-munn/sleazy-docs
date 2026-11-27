@@ -343,5 +343,14 @@
     "name": "Blueprint",
     "origin": "https://blueprintjs.com",
     "repo": "palantir/blueprint"
+  },
+  {
+    "id": "transitions",
+    "name": "Transitions.dev",
+    "origin": "https://transitions.dev/library.html",
+    "aliases": [
+      "https://transitions.dev"
+    ],
+    "repo": "Jakubantalik/transitions.dev"
   }
 ]

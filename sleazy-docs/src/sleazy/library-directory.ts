@@ -33,7 +33,7 @@ export function libraryForLink(input:string, siteOrigin:string):KnownLibrary|und
   let url:URL;
   try {url=new URL(input);}catch{return;}
   if(url.origin===siteOrigin){
-    const local=libraryDirectory.find(library=>library.galleryPath===url.pathname);
+    const local=libraryDirectory.find(library=>library.galleryPath===url.pathname || `/imports/${library.id}`===url.pathname);
     if(local)return local;
   }
   return findKnownLibrary(input);

@@ -289,7 +289,7 @@ html.light {
 /* Rows touch edge to edge, so the hover never drops between them. */
 .sleazy-libs { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .sleazy-libs li { position: relative; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 16px; cursor: grab; }
-.sleazy-libs li:hover, .sleazy-libs li:focus-within { background: var(--s2); }
+.sleazy-libs li:hover, .sleazy-libs li:focus-within { background: var(--sidebar-glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .sleazy-libs li[data-dragging] { opacity: 0.4; }
 .sleazy-libs a { flex: 1; min-width: 0; overflow: hidden; color: var(--dim, #888); line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; outline: 0; }
 .sleazy-libs a:hover, .sleazy-libs a:focus-visible, .sleazy-libs a[aria-current="page"] { color: var(--fg, #fff); }
@@ -660,7 +660,7 @@ html.light .sleazy-about-icon { background: rgb(100 116 139 / .12); color: #4755
 .sleazy-taste-track > .sleazy-libs { margin-top: 0; }
 .sleazy-taste-track > .sleazy-libs > .sleazy-lib-add { padding-left: 0; }
 .sleazy-lib-new { padding-left: 16px; }
-.sleazy-group-parent:hover, .sleazy-group-parent:focus-within { background: var(--s2); }
+.sleazy-group-parent:hover, .sleazy-group-parent:focus-within { background: var(--sidebar-glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .sleazy-group-parent[data-selected] .sleazy-taste-name { color: var(--fg); font-weight: 600; }
 .sleazy-libs li[data-selected] > a { color: var(--fg); font-weight: 600; }
 .sleazy-libs li[data-selected] > .sleazy-key, .sleazy-group-parent[data-selected] > .sleazy-key { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 25%, transparent); }
@@ -713,3 +713,59 @@ html[data-about-reveal]::view-transition-new(root) { animation: sleazy-about-the
 .sleazy-libs a.sleazy-lib-source { flex: 0 0 24px; width: 24px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--dim); border-radius: 5px; }
 .sleazy-libs a.sleazy-lib-source:hover, .sleazy-libs a.sleazy-lib-source:focus-visible { color: var(--fg); background: var(--s3); }
 .sleazy-libs a.sleazy-lib-source:focus-visible { outline: 1px solid var(--subtle); outline-offset: 1px; }
+
+/* Search results should keep up with typing without replaying entrance motion. */
+.sleazy-suggest[data-search] li { opacity: 1; animation: none; }
+.sleazy-suggest ul { max-height: 280px; overflow-y: auto; }
+.sleazy-suggest button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sleazy-import-status { margin: 36px 32px 24px 80px; color: var(--fg); }
+.sleazy-import-status h1 { font-size: 18px; margin-bottom: 24px; }
+.sleazy-import-status p { color: var(--dim); font-size: 13px; margin-block: 12px; }
+
+/* Section navigation remains available beside the preview. */
+.sleazy-about-tags li { padding: 0; border: 0; background: none; }
+.sleazy-about-tags button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px 4px 5px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--glass-strong); color: var(--soft); font: inherit; cursor: pointer; transition: background 140ms, color 140ms, box-shadow 140ms; }
+.sleazy-about-tags button:hover, .sleazy-about-tags button[aria-current] { background: var(--s2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--subtle); }
+.sleazy-about-tags button:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.sleazy-feature { scroll-margin-top: 20vh; }
+/* Give names the remaining width; shortcut hints stay subordinate. */
+.sleazy-sidebar .sleazy-key { height: 18px; padding-inline: 3px; gap: 1px; font-size: 10px; }
+.sleazy-sidebar .sleazy-key svg { width: 10px; height: 10px; }
+.sleazy-group-parent { padding-inline: 12px 6px; gap: 2px; }
+.sleazy-group-info-anchor { gap: 0; }
+.sleazy-taste-name-track > .sleazy-taste-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 30px; }
+.sleazy-group-badge { padding-inline: 5px 2px; }
+.sleazy-group-parent [data-hint] { height: 30px; width: 24px; border-radius: 6px; transition: background 120ms, color 120ms; }
+.sleazy-group-parent [data-hint]:hover, .sleazy-group-parent [data-hint]:focus-visible { background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); }
+.sleazy-group-parent [data-hint]:focus-visible { outline: 2px solid var(--subtle); outline-offset: 1px; }
+.sleazy-group-parent [data-hint]:active { background: color-mix(in srgb, var(--fg) 20%, transparent); }
+.sleazy-group-parent [data-hint] svg { transition: transform 120ms var(--ease-out); }
+.sleazy-group-parent [data-hint]:active svg { transform: scale(.88); }
+@media (pointer: coarse) { .sleazy-group-parent [data-hint] { min-height: 44px; width: 32px; } .sleazy-group-parent { min-height: 44px; } .sleazy-sidebar .sleazy-key { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sleazy-group-parent [data-hint] svg { transition: none; transform: none; } }
+
+.sleazy-sidebar .sleazy-key { justify-content: center; min-width: 15px; padding-inline: 2px; font-size: 10px; }
+.sleazy-sidebar .sleazy-libs li { gap: 7px; }
+.sleazy-sidebar .sleazy-libs a, .sleazy-sidebar .sleazy-taste-name { font-size: 12px; }
+
+/* A first-use explanation, retired after a successful copy away from the icon. */
+.sleazy-copy-icons { pointer-events: auto; }
+.sleazy-copy-icons svg { pointer-events: none; }
+.sleazy-copy-hint { font-size: 11px; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sleazy-tile[data-copy-hint]:hover:not([data-spent]):not([data-copied]) .sleazy-copy-icon {
+    animation: sleazy-copy-teach 250ms var(--ease-out) both;
+  }
+}
+@keyframes sleazy-copy-teach {
+  0%, 100% { transform: scale(1) rotate(0); }
+  30% { transform: scale(1.2) rotate(-12deg); }
+  60% { transform: scale(1.2) rotate(10deg); }
+  80% { transform: scale(1.1) rotate(-4deg); }
+}
+
+/* Preview CSS motion plays once, and card entry restarts its timeline. */
+.sleazy-fit *, .sleazy-fit *::before, .sleazy-fit *::after { animation-iteration-count: 1 !important; }
+
+.sleazy-libs li:hover > a:not(.sleazy-lib-source), .sleazy-libs li:focus-within > a:not(.sleazy-lib-source) { color: var(--fg); }

@@ -49,5 +49,6 @@ insert into public.libraries(id,name,origin) values
 ('skeleton','skeletonlabs/skeleton','https://www.skeleton.dev'),
 ('shoelace','shoelace-style/shoelace','https://shoelace.style'),
 ('webawesome','shoelace-style/webawesome','https://webawesome.com'),
-('blueprint','palantir/blueprint','https://blueprintjs.com')
+('blueprint','palantir/blueprint','https://blueprintjs.com'),
+('transitions','Jakubantalik/transitions.dev','https://transitions.dev/library.html')
 on conflict(id) do update set name=excluded.name,origin=excluded.origin;

@@ -4,6 +4,7 @@ export type CopyItem = {
   source: string;
   installCommand?: string;
   registryUrl?: string;
+  documentationUrl?: string;
   usage?: string;
 };
 
@@ -22,6 +23,10 @@ export function copyPayload(item: CopyItem, mode: string) {
       label: "Copied prompt",
     };
   }
+  if (item.documentationUrl) return {
+    text: `Use the component documented at ${item.documentationUrl}. Read its official source and installation instructions, then integrate the actual implementation into my project. Preserve its styling, animation and accessibility. The Sleazy preview is a recreation; do not treat it as upstream source. If the implementation is unavailable or paid, tell me instead of inventing it.`,
+    label: "Copied source prompt",
+  };
   if (mode === "install" && install) return { text: install, label: "Copied install command" };
   if (mode !== "prompt") return { text: item.source, label: "Copied code" };
   const multiple = item.file.includes(",");

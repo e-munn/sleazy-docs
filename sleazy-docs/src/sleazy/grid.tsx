@@ -1,4 +1,5 @@
 "use client";
+import {ModifierKey} from "./keyboard";
 import { useCountArrival } from "./count-arrival";
 import {arrange} from "./ranking";
 import { storage } from "./storage";
@@ -64,8 +65,7 @@ export function Nav({ name }: { name: string }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  // Opening the sidebar is explicit (keyboard, click or drag), so pointer movement
-  // never dismisses it. Close with the toggle, Escape, an outside click or a drag.
+  // Pointer exit dismisses only after a library selection; otherwise the sidebar stays open.
 
   // The rail can also be dragged: the sidebar follows the pointer, then settles
   // open or closed by which half it was let go in. A press without a drag is a click.
@@ -161,7 +161,7 @@ export function Nav({ name }: { name: string }) {
               <span className="sleazy-tip" aria-hidden="true">
                 Menu
                 <kbd>
-                  <HugeiconsIcon icon={CommandIcon} size={11} strokeWidth={2.25} />B
+                  <ModifierKey size={11}/>B
                 </kbd>
               </span>
             </button>
@@ -228,6 +228,13 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
   },[items]);
   const [copied, setCopied] = useState<string | null>(null);
   const [copyLabel, setCopyLabel] = useState("");
+  const [showCopyHint, setShowCopyHint] = useState(false);
+  useEffect(() => {
+    const read = () => setShowCopyHint(storage.getItem("sleazy-card-copy-learned") !== "1");
+    read();
+    window.addEventListener("sleazy-local-change", read);
+    return () => window.removeEventListener("sleazy-local-change", read);
+  }, []);
   const [copyError, setCopyError] = useState<string | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const copyAttempt = useRef(0);
@@ -292,7 +299,7 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
   // Category order draws a simple labeled separator where each group starts.
   const grouped = !q && mode === "category";
 
-  async function copy(item: Item) {
+  async function copy(item: Item, wholeCard = false) {
     haptic(); // Before the await: haptics only fire inside the click itself.
     const attempt = ++copyAttempt.current;
     const payload = copyPayload(item, setting("copy"));
@@ -302,6 +309,7 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
       if (attempt === copyAttempt.current) setCopyError("Could not copy. Check clipboard permissions and try again.");
       return;
     }
+    if (wholeCard) storage.setItem("sleazy-card-copy-learned", "1");
     recordPersonalCopy(item.id!, setting("copy"));
     if (attempt !== copyAttempt.current) return;
     setCopyError(null);
@@ -328,14 +336,18 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
             aria-label={`Copy ${item.name}`}
             tabIndex={0}
             className="sleazy-tile"
+            data-copy-hint={showCopyHint || undefined}
             data-copied={copied === item.id || undefined}
             data-spent={spent === item.id || undefined}
             onPointerLeave={() => setSpent(s => (s === item.id ? null : s))}
-            onClick={() => copy(item)}
+            onClick={event => {
+              const target = event.target as Element;
+              void copy(item, !target.closest(".sleazy-copy-icons"));
+            }}
             onKeyDown={event => {
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-                copy(item);
+                copy(item, true);
               }
             }}
           >
@@ -349,7 +361,7 @@ export function Grid({ items: supplied, libraryId, libraryName, includedLibrarie
                 <HugeiconsIcon icon={Copy01Icon} size={16} strokeWidth={2} className="sleazy-copy-icon" />
                 <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2.5} className="sleazy-check-icon" />
               </span>
-              {copied === item.id ? <Stream key={copyAttempt.current} text={copyLabel} /> : null}
+              {copied === item.id ? <Stream key={copyAttempt.current} text={copyLabel} /> : showCopyHint ? <span className="sleazy-copy-hint" aria-hidden="true">Click anywhere to copy</span> : null}
             </span>
           </div>
           <div className="sleazy-meta">
@@ -414,6 +426,21 @@ const AUTO_API = `${SLEAZY}/api/auto-order`;
 function Fit({ children }: { children: ReactNode }) {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const preview = inner.current;
+    const card = outer.current?.closest(".sleazy-tile");
+    if (!preview || !card) return;
+    const replay = (event: Event) => {
+      if ((event as PointerEvent).pointerType !== "mouse" || setting("animation") === "static" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      for (const animation of preview.getAnimations({ subtree: true })) {
+        animation.effect?.updateTiming({ iterations: 1 });
+        animation.currentTime = 0;
+        animation.play();
+      }
+    };
+    card.addEventListener("pointerenter", replay);
+    return () => card.removeEventListener("pointerenter", replay);
+  }, []);
   // Until measured (server render), center with CSS; then switch to whole-pixel offsets.
   const [box, setBox] = useState<{ scale: number; x: number; y: number } | null>(null);
 

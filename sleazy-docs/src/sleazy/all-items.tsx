@@ -1,3 +1,5 @@
+import {admin,backendReady} from '@/lib/backend/server';
+import {ImportPreview} from './import-preview';
 import 'server-only';
 import {readFile} from 'node:fs/promises';
 import {aiItems} from './ai-items';
@@ -20,6 +22,10 @@ export async function allItems(ids:string[]):Promise<Item[]> {
   } else if(searchLibraries[id]) {
    const host=new URL(searchLibraries[id].url).pathname.split('/lib/')[1];
    if(host)items=await galleryItems(host)||await importedItems(host)||[];
+  }
+  if(!items.length&&backendReady()) {
+    const {data}=await admin().from('imported_components').select('id,source_url,preview_html,components(name,registry_url)').eq('library_id',id).limit(1000);
+    items=(data??[]).map(row=>{const component=(Array.isArray(row.components)?row.components[0]:row.components) as {name:string;registry_url:string|null};return {id:row.id,name:component.name,file:component.name+'.tsx',deps:[],source:'',documentationUrl:row.source_url,registryUrl:component.registry_url??undefined,installCommand:component.registry_url?`npx shadcn@latest add ${component.registry_url}`:undefined,preview:<ImportPreview html={row.preview_html} name={component.name}/>};});
   }
   return items.map(item=>({...item,id:item.id||`${id}/${item.name}`}));
  }));

@@ -1,6 +1,6 @@
 {
   "baseui/switch": {
-    "src/components/gallery/baseui/switch.tsx": "5a413925bbdf5b902add9211a87706d7b92a91c28bb192fd61e89964509346b8"
+    "src/components/gallery/baseui/switch.tsx": "c840a8b5ee038cbc49e36d98f73a8a3d48ac21b95c81cc882ec7b82f3cf497e2"
   },
   "baseui/checkbox": {
     "src/components/gallery/baseui/checkbox.tsx": "d54e0d00262c6b38a0d937ee470f7c83ae6130bafe083a3cc29df9b49ceed89c"

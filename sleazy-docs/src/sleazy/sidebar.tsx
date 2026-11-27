@@ -1,5 +1,6 @@
 "use client";
-import { findKnownLibrary, libraryForLink, libraryLabel } from "./library-directory";
+import {ModifierKey,useMacKeyboard} from "./keyboard";
+import { findKnownLibrary, libraryForLink, libraryLabel, libraryDirectory, type KnownLibrary } from "./library-directory";
 import { DEFAULT_LIBRARY_IDS, parseCuratedKit, curatedKitTarget } from "./curated-kit";
 import { searchLibraries } from "./search-libraries";
 import { Stream } from "./stream";
@@ -226,6 +227,8 @@ const shortcut = (i: number) => i + 1;
 
 export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { open: boolean; offset: number | null; instant?: boolean; site: string; onAbout: () => void; onBrowse: (keyboard: boolean) => void }) {
   const router = useRouter();
+  const collapseOnLeave = useRef(false);
+  useEffect(() => { if (!open) collapseOnLeave.current = false; }, [open]);
   const pathname = usePathname();
   const [tastes, setTastes] = useState<Taste[]>([{ id: "mine", name: "Mine", libraries: DEFAULTS }, ...PRESETS]);
   const [current, setCurrent] = useState(0);
@@ -285,7 +288,7 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
   // The AI's suggested name, shown as a badge in the name field until it's kept, deleted or edited.
   const [preset, setPreset] = useState<string | null>(null);
   const nameInput = useRef<HTMLInputElement>(null);
-  const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent);
+  const isMac = useMacKeyboard();
   const [finding, setFinding] = useState(false);
   // Whether the link publishes a shadcn registry, so it opens as a Sleazy gallery.
   const [registry, setRegistry] = useState(false);
@@ -297,6 +300,21 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
   }, [preset, attempted]);
   // Worked out when the dialog opens: their heavy use first, then popular.
   const [suggested, setSuggested] = useState<(Library & { uses?: number })[]>([]);
+  const [directory, setDirectory] = useState<KnownLibrary[]>(libraryDirectory);
+  const normalizeSearch = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const libraryKey = (href: string) => libraryForLink(href, SLEAZY)?.id ?? href.replace(/\/$/, "");
+  const listedKeys = new Set(libs.map(lib => libraryKey(lib.href)));
+  const term = normalizeSearch(link);
+  const results: (Library & {uses?: number})[] = link.trim() ? directory
+    .filter(lib => !listedKeys.has(lib.id) && [lib.name,lib.id,lib.repo,lib.handle,lib.origin,...lib.aliases ?? []].some(value => value && normalizeSearch(value).includes(term)))
+    .slice(0, 12).map(lib => ({name:libraryLabel(lib),href:lib.origin})) : suggested;
+  function pickLibrary(lib: Library) {
+    named.current = true;
+    const known = libraryForLink(lib.href, SLEAZY) ?? directory.find(item => item.origin === lib.href);
+    setLink(known?.origin ?? lib.href);
+    setName(""); setPreset(lib.name); setAttempted(true);
+    setRegistry(Boolean(known?.galleryPath));
+  }
   // Once the name is typed or picked, the AI leaves it alone.
   const named = useRef(false);
   const [note, setNote] = useState("");
@@ -371,7 +389,7 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
   }
 
   function allHref(taste: Taste) {
-    const ids=taste.libraries.map(lib=>Object.entries(searchLibraries).find(([,library])=>library.url.replace(/\/$/, "")===lib.href.replace(/\/$/, ""))?.[0]).filter(Boolean);
+    const ids=taste.libraries.map(lib=>new URL(lib.href).pathname.match(/^\/imports\/([a-zA-Z0-9._-]+)$/)?.[1] || Object.entries(searchLibraries).find(([,library])=>library.url.replace(/\/$/, "")===lib.href.replace(/\/$/, ""))?.[0]).filter(Boolean);
     return `${SLEAZY}/?libraries=${encodeURIComponent(ids.join(","))}&kit=${encodeURIComponent(taste.name)}`;
   }
   const allSelected = mounted && pathname === "/" && isHere(SLEAZY + "/", pathname);
@@ -379,13 +397,27 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
   // Wherever it settles is the taste, and the gallery follows (see settle).
   const viewport = useRef<HTMLDivElement>(null);
   const nameTrack = useRef<HTMLSpanElement>(null);
+  const carouselTarget = useRef<number | null>(null);
   const go = (index: number) => {
     clearTimeout(pending.current);
     clearTimeout(settling.current);
     const el = viewport.current;
     const n = tastes.length;
-    if (el) el.scrollTo({ left: ((index + n) % n) * el.clientWidth, behavior: "smooth" });
+    const next = (index + n) % n;
+    carouselTarget.current = next;
+    collapseOnLeave.current = false;
+    show(next);
+    if (el) el.scrollTo({ left: next * el.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
+
+  useEffect(() => {
+    if (!open || !mounted) return;
+    for (const step of [-1, 1]) {
+      const taste = tastes[(current + step + tastes.length) % tastes.length];
+      const url = new URL(allHref(taste));
+      if (url.origin === location.origin) router.prefetch(url.pathname + url.search);
+    }
+  }, [open, mounted, current, tastes, router]);
 
   // Keyboard: ⌘← and ⌘→, except while typing in a field that has text (there they move the caret).
   useEffect(() => {
@@ -425,14 +457,14 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
     );
     const route = destination.pathname + destination.search + destination.hash;
     if (sameSite) router.prefetch(route);
-    pending.current = setTimeout(() => {
+    {
       if (sameSite) {
         router.push(route, { scroll: false });
         return;
       }
       if (open) {try {sessionStorage.setItem("sleazy-reopen", "1");} catch {}}
       location.href = pick.href;
-    }, 0);
+    }
   }
 
   // Wherever a scroll settles is the taste.
@@ -449,7 +481,14 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
     clearTimeout(settling.current);
     settling.current = setTimeout(() => {
       const el = viewport.current;
-      if (el) show(Math.round(el.scrollLeft / el.clientWidth));
+      if (el) {
+        const index = Math.round(el.scrollLeft / el.clientWidth);
+        if (carouselTarget.current !== null) {
+          if (index === carouselTarget.current) carouselTarget.current = null;
+          return;
+        }
+        show(index);
+      }
     }, 120);
   }
 
@@ -482,6 +521,7 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
   function startAdd() {
     if (libs.length >= MAX) return flash(`Max ${MAX} libraries. Delete one to add another.`);
     setLink("");
+    setAddError("");
     setName("");
     setPreset(null);
     setRegistry(false);
@@ -494,6 +534,10 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
         .filter(lib => !listed.has(hostOf(lib.href)) && !seen.has(hostOf(lib.href)) && seen.add(hostOf(lib.href)))
         .slice(0, 6),
     );
+    void fetch(`${SLEAZY}/api/libraries`).then(response => {
+      if (!response.ok) throw new Error("Catalog unavailable");
+      return response.json();
+    }).then(data => { if (Array.isArray(data.libraries)) setDirectory(data.libraries); }).catch(() => {});
     dialog.current?.showModal();
   }
 
@@ -527,7 +571,7 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
           setAttempted(true);
         }
       }
-    }, 0);
+    }, 250);
     return () => {
       current = false;
       clearTimeout(timer);
@@ -535,16 +579,28 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
     };
   }, [link]);
 
-  function add(event: FormEvent<HTMLFormElement>) {
+  const [adding,setAdding]=useState(false);
+  const [addError,setAddError]=useState("");
+  async function add(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!toHref(link) && results.length) { pickLibrary(results[0]); return; }
     const href = toHref(link);
     const chosen = name.trim() || preset;
     if (!href || !chosen) return;
-    // With a registry it opens as a Sleazy gallery; otherwise the link itself.
     const known=findKnownLibrary(href);
-    const destination=known?.galleryPath ? SLEAZY+known.galleryPath : known ? known.origin : registry || LOCAL_HOSTS.has(new URL(href).hostname) ? gallery(new URL(href).hostname) : href;
-    save([...libs, { name: chosen, href: destination }]);
-    dialog.current?.close();
+    setAdding(true);setAddError("");
+    try {
+      let destination=known?.galleryPath ? SLEAZY+known.galleryPath : "";
+      if (!destination) {
+        const response=await fetch(`${SLEAZY}/api/imports`,{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:href,name:chosen})});
+        const result=await response.json();if(!response.ok)throw new Error(result.error||"Could not start import");
+        destination=SLEAZY+result.href;
+      }
+      if (!libs.some(lib=>lib.href===destination)) save([...libs,{name:chosen,href:destination}]);
+      dialog.current?.close();onBrowse(false);
+      const url=new URL(destination);if(url.origin===location.origin)router.push(url.pathname+url.search);else location.href=destination;
+    } catch(error){setAddError(error instanceof Error?error.message:"Could not add library");}
+    finally {setAdding(false);}
   }
 
   function browse(event: MouseEvent<HTMLAnchorElement>) {
@@ -554,7 +610,12 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
     clearTimeout(settling.current);
     setKitInfoDismissed(true);
     try { sessionStorage.removeItem("sleazy-reopen"); } catch {}
-    onBrowse(event.detail === 0);
+    // A mouse selection arms dismissal, but keeps the list available until exit.
+    if (event.detail > 0 && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      collapseOnLeave.current = true;
+    } else {
+      onBrowse(event.detail === 0);
+    }
   }
 
   function move(from: number, to: number) {
@@ -569,6 +630,12 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
       data-open={open || undefined}
       data-instant={instant || undefined}
       inert={!open}
+      onPointerLeave={event => {
+        if (event.pointerType === "mouse" && collapseOnLeave.current) {
+          collapseOnLeave.current = false;
+          onBrowse(false);
+        }
+      }}
       // While the rail is dragged, the sidebar sits wherever the pointer has pulled it.
       style={offset === null ? undefined : { transform: `translateX(${offset}px)`, transition: "none" }}
       // A click anywhere but an options menu closes that menu.
@@ -588,7 +655,7 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
         </span>
       </button>
       <div className="sleazy-taste-nav sleazy-group-parent" data-selected={allSelected || undefined}>
-        <kbd className="sleazy-key" aria-label="Command 0"><HugeiconsIcon icon={CommandIcon} size={12} strokeWidth={2}/>0</kbd>
+        <kbd className="sleazy-key" aria-label={`${isMac ? "Command" : "Control"} 0`}>0</kbd>
         <div className="sleazy-group-info-anchor" onKeyDown={event=>{if(event.key==="Escape"){setKitInfoDismissed(true);event.stopPropagation();}}}>
           <Link className="sleazy-group-badge" prefetch={true} aria-current={allSelected ? "page" : undefined} onClick={browse} href={allHref(tastes[current])} aria-label={`All ${tastes[current]?.name} components`}>
           <span className="sleazy-taste-name-window"><span ref={nameTrack} className="sleazy-taste-name-track">{tastes.map((taste, index) => <span key={taste.id} className="sleazy-taste-name" aria-hidden={index !== current}>{index === current && kitCopied ? <Stream key={kitAttempt.current} text="Copied group for AI"/> : index === current && kitCopyError ? <span role="alert">Could not copy. Retry</span> : taste.name}</span>)}</span></span>
@@ -607,7 +674,7 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
       </div>
       {deletedKit ? <div className="sleazy-kit-undo" role="status">Group removed.<button type="button" onClick={undoDeleteKit}>Undo</button></div> : null}
       {/* Tastes: a carousel of full-width panels, one list each. It snaps when swiped. */}
-      <div className="sleazy-taste-viewport" ref={viewport} onScroll={settle}>
+      <div className="sleazy-taste-viewport" ref={viewport} onPointerDown={() => { carouselTarget.current = null; }} onWheel={() => { carouselTarget.current = null; }} onScroll={settle}>
         <div className="sleazy-taste-track">
           {tastes.map((taste, t) => (
       <ul key={taste.id} className="sleazy-libs" inert={t !== current} aria-label={`${taste.name} libraries`}>
@@ -635,22 +702,21 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
             }}
             onDragEnd={() => setDrag(null)}
           >
-            {/* The shortcut leads the row, as a keycap: ⌘ and the number. */}
+            {/* Only the number is shown; the accessible label explains the shortcut. */}
             {i < 9 ? (
-              <kbd className="sleazy-key" aria-label={`Command ${shortcut(i)}`}>
-                <HugeiconsIcon icon={CommandIcon} size={12} strokeWidth={2} />
+              <kbd className="sleazy-key" aria-label={`${isMac ? "Command" : "Control"} ${shortcut(i)}`}>
+                
                 {shortcut(i)}
               </kbd>
             ) : null}
-            <Link href={lib.href} onClick={browse} prefetch={t === current ? true : false} draggable={false} title={known ? `${known.name} · ${label}` : lib.name} aria-current={mounted && isHere(lib.href, pathname) ? "page" : undefined}>
+            <Link href={lib.href} onClick={browse} prefetch={t === current ? true : false} draggable={false} aria-current={mounted && isHere(lib.href, pathname) ? "page" : undefined}>
               {label}
             </Link>
-            {known?.repo ? <a className="sleazy-lib-source" href={`https://github.com/${known.repo}`} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`Source repository for ${label}`} title={`Source: ${known.repo}`}><HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={1.5} aria-hidden="true" /></a> : null}
             {taste.locked ? null : (
             <span className="sleazy-lib-options">
               <button
                 type="button"
-                aria-label={`Options for ${lib.name}`}
+                aria-label={`Options for ${label}`}
                 aria-haspopup="menu"
                 aria-expanded={menu === i}
                 onClick={() => setMenu(menu === i ? null : i)}
@@ -674,6 +740,7 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
               ) : null}
             </span>
             )}
+            {known?.repo ? <a className="sleazy-lib-source" href={`https://github.com/${known.repo}`} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`Source repository for ${label}`} title={`Source: ${known.repo}`}><HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={1.5} aria-hidden="true" /></a> : null}
           </li>
         );})}
         {taste.locked ? null : (
@@ -694,11 +761,14 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
           {/* Fields in the search bar's style: a faint fill and an icon, no labels. */}
           <label className="sleazy-field">
             <HugeiconsIcon icon={Link01Icon} size={18} strokeWidth={2} aria-hidden="true" />
-            <input value={link} onChange={event => setLink(event.target.value)} placeholder="Paste a library link" aria-label="Library link" autoFocus />
+            <input value={link} onChange={event => { named.current = false; setName(""); setPreset(null); setLink(event.target.value); }} onKeyDown={event => {
+              if (event.key === "ArrowDown") { event.preventDefault(); dialog.current?.querySelector<HTMLButtonElement>(".sleazy-suggest button")?.focus(); }
+              if (event.key === "Enter" && !toHref(link) && results.length) { event.preventDefault(); pickLibrary(results[0]); }
+            }} placeholder="Paste a link or search libraries" aria-label="Paste a link or search libraries" autoFocus />
           </label>
           {/* The suggested name is a badge. Delete removes it whole, and typing replaces it, since a
               rename usually starts over. Clicking it turns it back into plain text to tweak. */}
-          <label className="sleazy-field">
+          {toHref(link) ? <label className="sleazy-field">
             <HugeiconsIcon icon={Tag01Icon} size={18} strokeWidth={2} aria-hidden="true" />
             {preset ? (
               <button
@@ -735,45 +805,40 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
               placeholder={preset ? "" : finding ? "Finding name…" : attempted ? "Name" : "Name fills in from the link"}
               aria-label={preset ? `Library name: ${preset}. Enter to keep, Delete to clear.` : "Library name"}
             />
-          </label>
+          </label> : null}
           {toHref(link) && attempted ? (
             <p className="sleazy-dialog-hint">
-              {registry ? "Components available in Sleazy." : "No component registry found, so it links to the site."}
+              {registry ? "Components available in Sleazy." : "We’ll import this library in the background."}
             </p>
           ) : null}
+          {addError ? <p role="alert" className="sleazy-dialog-hint">{addError}</p> : null}
           {/* Each action shows its key, as in Dia: Cancel esc, Save ⏎ (Enter on Windows). */}
           <div className="sleazy-actions">
             <button type="button" className="sleazy-btn" onClick={() => dialog.current?.close()}>
               Cancel <kbd>esc</kbd>
             </button>
-            <button type="submit" className="sleazy-btn sleazy-btn-save" disabled={!toHref(link) || !(name.trim() || preset) || finding}>
-              Save <kbd>{isMac ? "⏎" : "Enter"}</kbd>
+            <button type="submit" className="sleazy-btn sleazy-btn-save" disabled={!toHref(link) || !(name.trim() || preset) || finding || adding}>
+              {adding ? "Adding…" : "Add library"} <kbd>{isMac ? "⏎" : "Enter"}</kbd>
             </button>
           </div>
-          {suggested.length ? (
-            <div className="sleazy-suggest">
-              <p>Suggested</p>
+          {results.length ? (
+            <div className="sleazy-suggest" data-search={Boolean(link.trim()) || undefined}>
+              <p>{link.trim() ? "Matching libraries" : "Suggested"}</p>
               <ul>
-                {suggested.map((lib, i) => (
+                {results.map((lib, i) => (
                   <li key={lib.href} style={{ animationDelay: `${i * 45}ms` }}>
                     <button
                       type="button"
-                      onClick={() => {
-                        named.current = true;
-                        setLink(lib.href.startsWith(SLEAZY) ? `https://${hostOf(lib.href)}` : lib.href);
-                        setName("");
-                        setPreset(lib.name);
-                        setAttempted(true);
-                      }}
+                      onClick={() => pickLibrary(lib)}
                     >
-                      <span>{lib.name}</span>
+                      <span>{libraryForLink(lib.href,SLEAZY) ? libraryLabel(libraryForLink(lib.href,SLEAZY)!) : lib.name}</span>
                       <small>{lib.uses ? `You copied ${lib.uses}×` : hostOf(lib.href)}</small>
                     </button>
                   </li>
                 ))}
               </ul>
             </div>
-          ) : null}
+          ) : link.trim() && !toHref(link) ? <p className="sleazy-dialog-hint" role="status">No matching libraries. Paste a library URL to add it.</p> : null}
         </form>
       </dialog>
 

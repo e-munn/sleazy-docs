@@ -2,8 +2,8 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 const file=__dirname+'/../src/sleazy/library-directory.ts';const mod={exports:{}};
 new Function('exports','require',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText)(mod.exports,createRequire(file));
 const {libraryDirectory,findKnownLibrary}=mod.exports;
-test('50 unique libraries, all canonical URLs recognized',()=>{
- assert.equal(libraryDirectory.length,50);assert.equal(new Set(libraryDirectory.map(x=>x.id)).size,50);
+test('51 unique libraries, all canonical URLs recognized',()=>{
+ assert.equal(libraryDirectory.length,51);assert.equal(new Set(libraryDirectory.map(x=>x.id)).size,51);
  for(const lib of libraryDirectory)assert.equal(findKnownLibrary(lib.origin)?.id,lib.id);
 });
 test('deep links, www and historical domain aliases',()=>{

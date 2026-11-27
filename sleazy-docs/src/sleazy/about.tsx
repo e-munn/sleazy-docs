@@ -60,6 +60,43 @@ const FEATURES = [
 export function About({ from, onClose, embedded = false, landing = false, previewHref, kitName }: { from: string; onClose: () => void; embedded?: boolean; landing?: boolean; previewHref?: string; kitName?: string|null }) {
   const [view, setView] = useState({ width: 1440, height: 900 });
   const scroller = useRef<HTMLDivElement>(null);
+  const [returning, setReturning] = useState(false);
+  const visitRecorded = useRef(false);
+  const [activeFeature, setActiveFeature] = useState<number | null>(null);
+  useEffect(() => {
+    if (visitRecorded.current) return;
+    visitRecorded.current = true;
+    try {
+      setReturning(localStorage.getItem("sleazy-about-visited") === "1");
+      localStorage.setItem("sleazy-about-visited", "1");
+    } catch {}
+  }, []);
+  useEffect(() => {
+    const root = scroller.current;
+    if (!root) return;
+    let frame = 0;
+    const update = () => {
+      const sections = Array.from(root.querySelectorAll<HTMLElement>(".sleazy-feature"));
+      const line = root.getBoundingClientRect().top + root.clientHeight * .45;
+      let active: number | null = null;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= line) active = index;
+      });
+      if (root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 2) active = sections.length - 1;
+      setActiveFeature(active);
+    };
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
+    update();
+    root.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => { cancelAnimationFrame(frame); root.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
+  }, []);
+  const visitFeature = (index: number) => {
+    scroller.current?.querySelector(`#about-feature-${index}`)?.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
+  };
   const frameRef = useRef<HTMLButtonElement>(null);
   const opening = useRef(false);
   const openPage = async () => {
@@ -160,21 +197,21 @@ export function About({ from, onClose, embedded = false, landing = false, previe
         <section className="sleazy-about-hero">
           <h1>Sleazy Docs</h1>
           <p className="sleazy-about-lead">Component organizer for 2027.</p>
-          <ul className="sleazy-about-tags" style={{ "--about-preview-half-height": `${view.height * scale / 2}px` } as React.CSSProperties}>
+          <nav aria-label="About sections"><ul className="sleazy-about-tags" style={{ "--about-preview-half-height": `${view.height * scale / 2}px` } as React.CSSProperties}>
             {TAGS.map((tag, i) => (
               <li key={tag.label} style={{ "--i": i } as React.CSSProperties}>
-                <span className="sleazy-about-icon" aria-hidden="true"><HugeiconsIcon icon={tag.icon} size={16} strokeWidth={2} /></span>
-                {tag.label}
+                <button type="button" aria-controls={`about-feature-${i}`} aria-current={activeFeature === i ? "location" : undefined} onClick={() => visitFeature(i)}><span className="sleazy-about-icon" aria-hidden="true"><HugeiconsIcon icon={tag.icon} size={16} strokeWidth={2} /></span>
+                {tag.label}</button>
               </li>
             ))}
-          </ul>
-          {landing ? <div className="sleazy-about-entry">
+          </ul></nav>
+          <div className="sleazy-about-entry">
             {kitName ? <p>A component kit picked for you: {kitName}.</p> : null}
-            <button type="button" onClick={openPage}>{kitName ? "Open your kit" : "Explore components"}<span aria-hidden="true">↗</span></button>
-          </div> : null}
+            <button type="button" onClick={openPage}>{kitName ? "Open your kit" : returning || !landing ? "Enter" : "Explore components"}<span aria-hidden="true">↗</span></button>
+          </div>
         </section>
-        {FEATURES.map(feature => (
-          <section key={feature.title} className="sleazy-feature">
+        {FEATURES.map((feature, index) => (
+          <section key={feature.title} id={`about-feature-${index}`} className="sleazy-feature">
             <h2>{feature.title}</h2>
             <p>{feature.text}</p>
             <ul className="sleazy-feature-icons" aria-label="Feature details">
