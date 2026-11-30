@@ -2,6 +2,7 @@ import {libraryDirectory,libraryLabel} from './library-directory';
 import {SLEAZY,INKLING,HATCH} from './sites';
 export const searchLibraries:Record<string,{name:string;url:string}>={
  'ai-elements':{name:'Vercel AI SDK',url:SLEAZY+'/ai'},
+ 'ui-sdk':{name:'Vercel UI SDK',url:SLEAZY+'/lib/ui-sdk.dev'},
  shadcn:{name:'shadcn/ui',url:SLEAZY+'/shadcn'},
  inkling:{name:'Text Loaders',url:SLEAZY+'/inkling'},
  hatch:{name:'Hatch UI',url:SLEAZY+'/hatch'},

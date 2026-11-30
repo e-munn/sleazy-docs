@@ -11,6 +11,13 @@
     "repo": "vercel/ai-elements"
   },
   {
+    "id": "ui-sdk",
+    "name": "Vercel UI SDK",
+    "origin": "https://ui-sdk.dev",
+    "galleryPath": "/lib/ui-sdk.dev",
+    "repo": "vercel-labs/ui"
+  },
+  {
     "id": "shadcn",
     "name": "shadcn/ui",
     "origin": "https://ui.shadcn.com",

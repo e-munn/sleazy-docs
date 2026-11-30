@@ -167,5 +167,14 @@
   "kibo/snippet": {
     "src/components/gallery/kibo/snippet/demo.tsx": "281dacef77c90063690e3a7d7b35696c688e018380d394f04c872f2d976b0cff",
     "src/components/gallery/kibo/snippet/component.tsx": "e33286b7ead323f457fabff91b545759156f6abbf37d80a183d3b290a29c89d5"
+  },
+  "ui-sdk/checkbox": {
+    "src/components/gallery/ui-sdk/checkbox.tsx": "06300b609e7f28fb2546acd708d4b13b5452041e92f10897045e0b2900a0d902"
+  },
+  "ui-sdk/toggle": {
+    "src/components/gallery/ui-sdk/toggle.tsx": "1398e0bd5ac496e4dbd968ed4af94b3c93b81952134d6769f1a8a2eeb76a9fc3"
+  },
+  "ui-sdk/tabs": {
+    "src/components/gallery/ui-sdk/tabs.tsx": "06a68825d3ec7c3d22482698b253f8b9a03f4fe008932661f6d236ae4b974bfa"
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 import {HoverDetail} from "./hover-detail";
 import {ModifierKey,useMacKeyboard} from "./keyboard";
-import { findKnownLibrary, libraryForLink, libraryLabel, libraryDirectory, type KnownLibrary } from "./library-directory";
+import { findKnownLibrary, libraryForLink, libraryLabel, libraryDirectory, mergeLibraryDirectory, matchesLibrary, type KnownLibrary } from "./library-directory";
 import { DEFAULT_LIBRARY_IDS, parseCuratedKit, curatedKitTarget } from "./curated-kit";
 import { searchLibraries } from "./search-libraries";
 import { Stream } from "./stream";
@@ -302,12 +302,10 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
   // Worked out when the dialog opens: their heavy use first, then popular.
   const [suggested, setSuggested] = useState<(Library & { uses?: number })[]>([]);
   const [directory, setDirectory] = useState<KnownLibrary[]>(libraryDirectory);
-  const normalizeSearch = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
   const libraryKey = (href: string) => libraryForLink(href, SLEAZY)?.id ?? href.replace(/\/$/, "");
   const listedKeys = new Set(libs.map(lib => libraryKey(lib.href)));
-  const term = normalizeSearch(link);
   const results: (Library & {uses?: number})[] = link.trim() ? directory
-    .filter(lib => !listedKeys.has(lib.id) && [lib.name,lib.id,lib.repo,lib.handle,lib.origin,...lib.aliases ?? []].some(value => value && normalizeSearch(value).includes(term)))
+    .filter(lib => !listedKeys.has(lib.id) && matchesLibrary(lib, link))
     .slice(0, 12).map(lib => ({name:libraryLabel(lib),href:lib.origin})) : suggested;
   function pickLibrary(lib: Library) {
     named.current = true;
@@ -540,7 +538,7 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
     void fetch(`${SLEAZY}/api/libraries`).then(response => {
       if (!response.ok) throw new Error("Catalog unavailable");
       return response.json();
-    }).then(data => { if (Array.isArray(data.libraries)) setDirectory(data.libraries); }).catch(() => {});
+    }).then(data => { if (Array.isArray(data.libraries)) setDirectory(mergeLibraryDirectory(data.libraries)); }).catch(() => {});
     dialog.current?.showModal();
   }
 
@@ -553,6 +551,14 @@ export function Sidebar({ open, offset, instant, site, onAbout, onBrowse }: { op
       setPreset(null);
     }
     if (!href) return;
+    const known = findKnownLibrary(href);
+    if (known) {
+      if (!named.current) { setPreset(libraryLabel(known)); setName(""); }
+      setRegistry(Boolean(known.galleryPath));
+      setAttempted(true);
+      setFinding(false);
+      return;
+    }
     let current = true;
     const timer = setTimeout(async () => {
       setFinding(true);

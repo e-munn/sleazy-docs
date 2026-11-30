@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## UI SDK
+
+Before using UI SDK, follow the ui-sdk skill if installed and read `node_modules/@ui-sdk/react/docs/llms.txt` (dependencies may be hoisted to the workspace root). When building a new component, also search `docs/core.md` by heading and read `docs/rendering.md` beside it.

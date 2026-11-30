@@ -1,4 +1,4 @@
-export const DEFAULT_LIBRARY_IDS=['shadcn','ai-elements','inkling','motion'];
+export const DEFAULT_LIBRARY_IDS=['shadcn','ai-elements','ui-sdk','inkling','motion'];
 export function parseCuratedKit(params:URLSearchParams,known:Record<string,{name:string;url:string}>) {
  const raw=params.get('preset');if(!raw)return null;
  const ids=[...new Set(raw.split(','))].filter(id=>Object.hasOwn(known,id)).slice(0,20);

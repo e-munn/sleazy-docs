@@ -2,8 +2,8 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 const file=__dirname+'/../src/sleazy/library-directory.ts';const mod={exports:{}};
 new Function('exports','require',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText)(mod.exports,createRequire(file));
 const {libraryDirectory,findKnownLibrary}=mod.exports;
-test('51 unique libraries, all canonical URLs recognized',()=>{
- assert.equal(libraryDirectory.length,51);assert.equal(new Set(libraryDirectory.map(x=>x.id)).size,51);
+test('52 unique libraries, all canonical URLs recognized',()=>{
+ assert.equal(libraryDirectory.length,52);assert.equal(new Set(libraryDirectory.map(x=>x.id)).size,52);
  for(const lib of libraryDirectory)assert.equal(findKnownLibrary(lib.origin)?.id,lib.id);
 });
 test('deep links, www and historical domain aliases',()=>{
@@ -26,4 +26,23 @@ test('repository names and source URLs resolve for saved galleries and pasted re
  assert.equal(findKnownLibrary('https://github.com/mantinedev/mantine/tree/master')?.id,'mantine');
  assert.equal(libraryForLink('https://other.example/ai','https://sleazydocs.com'),undefined);
  assert.equal(libraryLabel(findKnownLibrary('https://hatch.sleazydocs.com')),'e-munn/hatch-ui');
+});
+
+test('UI SDK repository URLs resolve to the packaged gallery and match the add dialog',()=>{
+ const {matchesLibrary}=mod.exports;
+ for(const url of ['https://github.com/vercel-labs/ui','https://github.com/vercel-labs/ui.git','https://github.com/vercel-labs/ui/tree/main/packages/react']) {
+  const library=findKnownLibrary(url);
+  assert.equal(library?.id,'ui-sdk');
+  assert.equal(library?.galleryPath,'/lib/ui-sdk.dev');
+  assert.equal(matchesLibrary(library,url),true);
+ }
+ assert.equal(findKnownLibrary('https://github.com/vercel-labs/ui-other'),undefined);
+});
+test('a stale remote directory cannot hide bundled galleries or replace their routes',()=>{
+ const {mergeLibraryDirectory}=mod.exports;
+ const merged=mergeLibraryDirectory([{id:'shadcn',name:'Old name',origin:'https://old.example'},{id:'custom',name:'Custom',origin:'https://custom.example'}]);
+ assert.equal(merged.find(lib=>lib.id==='ui-sdk')?.galleryPath,'/lib/ui-sdk.dev');
+ assert.equal(merged.find(lib=>lib.id==='shadcn')?.origin,'https://ui.shadcn.com');
+ assert.equal(merged.find(lib=>lib.id==='custom')?.name,'Custom');
+ assert.equal(new Set(merged.map(lib=>lib.id)).size,merged.length);
 });

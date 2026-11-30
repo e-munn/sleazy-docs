@@ -1405,5 +1405,26 @@
     "key": "snippet",
     "name": "snippet",
     "registryUrl": "npx shadcn@latest add https://www.kibo-ui.com/r/snippet.json"
+  },
+  {
+    "id": "ui-sdk/checkbox",
+    "library": "ui-sdk",
+    "key": "checkbox",
+    "name": "checkbox",
+    "registryUrl": "npm install @ui-sdk/react @ui-sdk/core"
+  },
+  {
+    "id": "ui-sdk/toggle",
+    "library": "ui-sdk",
+    "key": "toggle",
+    "name": "toggle",
+    "registryUrl": "npm install @ui-sdk/react @ui-sdk/core"
+  },
+  {
+    "id": "ui-sdk/tabs",
+    "library": "ui-sdk",
+    "key": "tabs",
+    "name": "tabs",
+    "registryUrl": "npm install @ui-sdk/react @ui-sdk/core"
   }
 ]

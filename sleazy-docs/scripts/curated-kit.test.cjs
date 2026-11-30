@@ -1,7 +1,7 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const ts=require('typescript');
 const mod={exports:{}};new Function('exports',ts.transpileModule(fs.readFileSync(__dirname+'/../src/sleazy/curated-kit.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(mod.exports);
 const {parseCuratedKit,DEFAULT_LIBRARY_IDS}=mod.exports;const known={shadcn:{},motion:{}};
-test('new Mine has four foundation libraries',()=>assert.deepEqual(DEFAULT_LIBRARY_IDS,['shadcn','ai-elements','inkling','motion']));
+test('new Mine includes Vercel UI SDK alongside AI SDK',()=>assert.deepEqual(DEFAULT_LIBRARY_IDS,['shadcn','ai-elements','ui-sdk','inkling','motion']));
 test('curated links preserve order, deduplicate and exclude unknown libraries',()=>assert.deepEqual(parseCuratedKit(new URLSearchParams('preset=motion,unknown,shadcn,motion&name=For+Sam'),known),{ids:['motion','shadcn'],name:'For Sam'}));
 test('invalid links do not import anything',()=>assert.equal(parseCuratedKit(new URLSearchParams('preset=constructor,unknown'),known),null));
 const {aboutEntry}=mod.exports;

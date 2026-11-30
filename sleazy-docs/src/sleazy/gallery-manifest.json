@@ -842,5 +842,59 @@
     ],
     "usage": "Render Demo. Install the official Kibo component and its shadcn dependencies; preserve these demo props.",
     "installCommand": "npx shadcn@latest add https://www.kibo-ui.com/r/snippet.json"
+  },
+  {
+    "id": "ui-sdk/checkbox",
+    "name": "checkbox",
+    "host": "ui-sdk.dev",
+    "library": "ui-sdk",
+    "license": "Original demo using Apache-2.0 UI SDK",
+    "sourceUrl": "https://ui-sdk.dev/docs/react/components/checkbox",
+    "files": [
+      "src/components/gallery/ui-sdk/checkbox.tsx"
+    ],
+    "demo": "src/components/gallery/ui-sdk/checkbox.tsx",
+    "dependencies": [
+      "@ui-sdk/react",
+      "@ui-sdk/core"
+    ],
+    "installCommand": "npm install @ui-sdk/react @ui-sdk/core",
+    "usage": "Render Demo. Uses real Vercel UI SDK primitives with local Tailwind styling. Retain accessible names, focus styles and keyboard interactions."
+  },
+  {
+    "id": "ui-sdk/toggle",
+    "name": "toggle",
+    "host": "ui-sdk.dev",
+    "library": "ui-sdk",
+    "license": "Original demo using Apache-2.0 UI SDK",
+    "sourceUrl": "https://ui-sdk.dev/docs/react/components/toggle",
+    "files": [
+      "src/components/gallery/ui-sdk/toggle.tsx"
+    ],
+    "demo": "src/components/gallery/ui-sdk/toggle.tsx",
+    "dependencies": [
+      "@ui-sdk/react",
+      "@ui-sdk/core"
+    ],
+    "installCommand": "npm install @ui-sdk/react @ui-sdk/core",
+    "usage": "Render Demo. Uses real Vercel UI SDK primitives with local Tailwind styling. Retain accessible names, focus styles and keyboard interactions."
+  },
+  {
+    "id": "ui-sdk/tabs",
+    "name": "tabs",
+    "host": "ui-sdk.dev",
+    "library": "ui-sdk",
+    "license": "Original demo using Apache-2.0 UI SDK",
+    "sourceUrl": "https://ui-sdk.dev/docs/react/components/tabs",
+    "files": [
+      "src/components/gallery/ui-sdk/tabs.tsx"
+    ],
+    "demo": "src/components/gallery/ui-sdk/tabs.tsx",
+    "dependencies": [
+      "@ui-sdk/react",
+      "@ui-sdk/core"
+    ],
+    "installCommand": "npm install @ui-sdk/react @ui-sdk/core",
+    "usage": "Render Demo. Uses real Vercel UI SDK primitives with local Tailwind styling. Retain accessible names, focus styles and keyboard interactions."
   }
 ]

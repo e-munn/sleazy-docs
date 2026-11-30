@@ -24,7 +24,7 @@ Static mode pauses CSS animations and requests reduced motion from Motion compon
 
 ## Usage-aware ordering and shared links
 
-The default Mine contains shadcn, AI Elements, Text Loaders and Motion. The group name and Command-0 open its combined gallery. Individual libraries and combined views use stable component IDs for personal usage, copy feedback and ranking; equal names never share history. Personal usage leads Auto, optional AI suggestions refine ties, and global totals provide popularity ordering when the backend is configured.
+The default Mine contains shadcn, AI Elements, Vercel UI SDK, Text Loaders and Motion. UI SDK uses `npm install @ui-sdk/react @ui-sdk/core` and includes interactive checkbox, toggle and tabs demos. Existing saved kits remain personal; add UI SDK from its library link when needed. The group name and Command-0 open its combined gallery. Individual libraries and combined views use stable component IDs for personal usage, copy feedback and ranking; equal names never share history. Personal usage leads Auto, optional AI suggestions refine ties, and global totals provide popularity ordering when the backend is configured.
 
 Curated invite links use `/?preset=shadcn,ai-elements,inkling,motion&name=For%20Alex`. A new visitor receives these libraries as Mine. Returning visitors retain Mine and receive a separate named kit. Unknown library IDs are ignored. `?libraries=...&kit=...` selects an All view without importing a kit.
 

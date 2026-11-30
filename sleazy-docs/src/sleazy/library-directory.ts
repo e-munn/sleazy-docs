@@ -38,3 +38,18 @@ export function libraryForLink(input:string, siteOrigin:string):KnownLibrary|und
   }
   return findKnownLibrary(input);
 }
+
+// A remote catalog can lag a bundled gallery. Keep the bundled identity and route.
+export function mergeLibraryDirectory(remote: KnownLibrary[]): KnownLibrary[] {
+  const merged = new Map(remote.map(library => [library.id, library]));
+  for (const library of libraryDirectory) merged.set(library.id, {...merged.get(library.id), ...library});
+  return [...merged.values()];
+}
+
+export function matchesLibrary(library: KnownLibrary, query: string): boolean {
+  if (findKnownLibrary(query)?.id === library.id) return true;
+  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const term = normalize(query);
+  return [library.name, library.id, library.repo, library.handle, library.origin, ...library.aliases ?? []]
+    .some(value => Boolean(value && normalize(value).includes(term)));
+}

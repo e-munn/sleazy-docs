@@ -32,4 +32,7 @@ export const galleryDemos = {
   "kibo/comparison": dynamic(() => import("@/components/gallery/kibo/comparison/demo"), {ssr:false}),
   "kibo/pill": dynamic(() => import("@/components/gallery/kibo/pill/demo"), {ssr:false}),
   "kibo/snippet": dynamic(() => import("@/components/gallery/kibo/snippet/demo"), {ssr:false}),
+  "ui-sdk/checkbox": dynamic(() => import("@/components/gallery/ui-sdk/checkbox"), {ssr:false}),
+  "ui-sdk/toggle": dynamic(() => import("@/components/gallery/ui-sdk/toggle"), {ssr:false}),
+  "ui-sdk/tabs": dynamic(() => import("@/components/gallery/ui-sdk/tabs"), {ssr:false}),
 };

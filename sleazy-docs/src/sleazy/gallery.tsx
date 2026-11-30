@@ -6,6 +6,7 @@ import {GalleryPreview} from './gallery-preview';
 import {depsOf} from './source';
 import type {Item} from './grid';
 export const galleryLibraries:Record<string,string>={
+ 'ui-sdk.dev':'Vercel UI SDK',
  'base-ui.com':'Base UI','sonner.emilkowal.ski':'Sonner','vaul.emilkowal.ski':'Vaul','cmdk.paco.me':'cmdk','motion.dev':'Motion','circleloaders.dominikakissi.com':'Circle Loaders','www.kibo-ui.com':'Kibo UI',
 };
 export async function galleryItems(host:string):Promise<Item[]|null>{
